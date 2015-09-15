@@ -1,11 +1,15 @@
 ##### Common Functions
 * [dzn_fnc_getValueByKey](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_getvaluebykey)
 * [dzn_fnc_setValueByKey](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_setvaluebykey)
-
+* [dzn_fnc_assignInVehicle](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_assigninvehicle)
 ##### Area Functions
+* [dzn_fnc_assignInBuilding](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_assigninbuilding)
+* [dzn_fnc_convertTriggerToLocation](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_converttriggertolocation)
+* [dzn_fnc_createPathFromKeypoints](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_createpathfromkeypoints)
+* [dzn_fnc_createPathFromRandom](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_createpathfromrandom)
 
 ##### Base Functions
-
+* [dzn_fnc_deployVehiclesAtBasepoint](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_deployvehiclesatbasepoint)
 ##### Environment Functions
 
 ##### Inventory Functions
