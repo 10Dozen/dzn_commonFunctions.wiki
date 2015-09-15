@@ -30,8 +30,21 @@
 <br />`OUTPUT: None`
 <br /><br />Update key-value array with given value for given key.
 
+
+#### dzn_fnc_assignInVehicle
+`[@Unit, @Vehicle, @Role] call dzn_fnc_assignInVehicle`
+<br /><br />`INPUT:`
+<br />`0: OBJECT- unit `
+<br />`1: OBJECT- vehicle to assign to`
+<br />`2: STRING- role in vehicle: "driver", "gunner", "commander", "cargo", "turret1"`
+<br />`OUTPUT:NULL`
+<br /><br />Assign unit in given vehicle as given role.
+
+
 ***
 #### Area Functions
+
+
 
 ##### dzn_fnc_assignInBuilding
 
@@ -46,6 +59,32 @@
 <br /><br />Select random building of given list, filter it (optional) and select position in building.
 If @Create WP passed and true - waypoint will be created for unit to hold.
 If no building with inner positons were found - don't move unit to any building (if no building near - do nothing).
+
+#### dzn_fnc_convertTriggerToLocation
+`@Location = [@Trigger, @Delete trigger?] call dzn_fnc_convertTriggerToLocation`
+<br /><br />`INPUT:`
+<br />`0 (Trigger)		- reference trigger`
+<br />`1 (BOOL)		- delete trigger?`
+<br />`OUTPUT: Location`
+<br /><br />Convert given trigger to location of same size/shape.
+
+#### dzn_fnc_createPathFromKeypoints
+`[@Group, @Array of keypoints, (@Number of points)] call dzn_fnc_createPathFromKeypoints`
+<br /><br />`INPUT:`
+<br />`0: GROUP		- Group which will get waypoints`
+<br />`1: ARRAY		- Keypoints`
+<br />`2: NUMBER (Optional)	- Number of how many waypoits should be created from keypoints`
+<br />`OUTPUT: NULL`
+<br /><br />Creates waypoints throu 3 to 6 randomly chosen keypoints. Last will cycle.
+
+#### dzn_fnc_createPathFromRandom
+`[@Group, @Array of locations, (@Number of points)] spawn dzn_fnc_createPathFromRandom`
+<br /><br />`INPUT:`
+<br />`0: GROUP		- Group which will get waypoints`
+<br />`1: ARRAY		- Array of locations`
+<br />`2: NUMBER (Optional) 	- Number of how many waypoits should be created from keypoints`
+<br />`OUTPUT: NULL`
+<br /><br />Creates waypoints throu 3 to 6 randomly chosen points inside area. Last will cycle.
 
 ***
 #### Base Functions
