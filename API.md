@@ -1,3 +1,4 @@
+##### Common Functions
 * [dzn_fnc_getValueByKey](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_getvaluebykey)
 
 ***
