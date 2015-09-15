@@ -85,6 +85,18 @@ If no building with inner positons were found - don't move unit to any building 
 ***
 #### Base Functions
 
+##### dzn_fnc_deployVehiclesAtBasepoint
+`@ListOfSpawned = [@GameLogic-Core, @Classname or @Array of classnames or @Considered array of classnames, @Randomize?] spawn dzn_fnc_deployVehiclesAtBasepoint`
+<br /><br />`INPUT:`
+<br />`0:  @GameLogic-Core (OBJECT	- gamelogic synchronized with other game logics, which are placeholders of vehicles to spawn.`
+<br />`1:`
+<br />`@Classname (STRING)				- classname of vehicle to spawn`
+<br />`@Array of classnames (ARRAY of STRINGS) 	- classnames of vehicles to spawn (one by one)`
+<br />`@Considered array of classnames (ARRAY of [@Classname, @Quantity])  - classnames and quantity of each classname should be spawned one by one`
+<br />`2:  @Randomize? (BOOLEAN	- should we pick classnames one by one (false) or in random order (true)`
+<br />`OUTPUT: @List of objects`
+<br /><br />Spawn given units at positions of objects synchronized with core object. Direction of spawned objects is the direction of synchronized object.
+
 ***
 #### Environment Functions
 
