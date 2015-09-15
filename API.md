@@ -30,7 +30,6 @@
 <br />`OUTPUT: None`
 <br /><br />Update key-value array with given value for given key.
 
-
 ##### dzn_fnc_assignInVehicle
 `[@Unit, @Vehicle, @Role] call dzn_fnc_assignInVehicle`
 <br /><br />`INPUT:`
@@ -44,10 +43,7 @@
 ***
 #### Area Functions
 
-
-
 ##### dzn_fnc_assignInBuilding
-
 `[@Unit, @List of Buildings, (@Positive Filter), (@Filter to exclued), (@Create WP?)] spawn dzn_fnc_assignInBuilding;`
 <br /><br />`INPUT:`
 <br />`0: UNIT			- Unit which will get position in building`
