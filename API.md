@@ -33,6 +33,20 @@
 ***
 #### Area Functions
 
+##### dzn_fnc_assignInBuilding
+
+`[@Unit, @List of Buildings, (@Positive Filter), (@Filter to exclued), (@Create WP?)] spawn dzn_fnc_assignInBuilding;`
+<br /><br />`INPUT:`
+<br />`0: UNIT			- Unit which will get position in building`
+<br />`1: ARRAY			- List of zone's buildings`
+<br />`2: ARRAY (Optional)	- List of classnames to find `
+<br />`3: ARRAY (Optional)	- List of classnames to exlude`
+<br />`4: BOOLEAN			- Is unit an object or unit (will create WP for unit)`
+<br />`OUTPUT: NULL`
+<br /><br />Select random building of given list, filter it (optional) and select position in building.
+If @Create WP passed and true - waypoint will be created for unit to hold.
+If no building with inner positons were found - don't move unit to any building (if no building near - do nothing).
+
 ***
 #### Base Functions
 
