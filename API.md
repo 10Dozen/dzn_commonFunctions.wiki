@@ -2,12 +2,23 @@
 * [dzn_fnc_getValueByKey](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_getvaluebykey)
 * [dzn_fnc_setValueByKey](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_setvaluebykey)
 * [dzn_fnc_assignInVehicle](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_assigninvehicle)
+* [dzn_fnc_getMissionParametes](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_getmissionparametes)
+* [dzn_fnc_getPosOnGivenDir](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_getposongivendir)
+* [dzn_fnc_isCombatCrewAlive](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_iscombatcrewalive)
+
 
 ##### Area Functions
 * [dzn_fnc_assignInBuilding](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_assigninbuilding)
 * [dzn_fnc_convertTriggerToLocation](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_converttriggertolocation)
 * [dzn_fnc_createPathFromKeypoints](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_createpathfromkeypoints)
 * [dzn_fnc_createPathFromRandom](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_createpathfromrandom)
+* [dzn_fnc_getHousePositions](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_gethousepositions)
+* [dzn_fnc_getHousesNear](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_gethousesnear)
+* [dzn_fnc_getRandomPointInZone](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_getrandompointinzone)
+* [dzn_fnc_getZonePosition](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_getzoneposition)
+* [dzn_fnc_isInLocation](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_isinlocation)
+* [dzn_fnc_isInWater](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_isinwater)
+
 
 ##### Base Functions
 * [dzn_fnc_deployVehiclesAtBasepoint](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_deployvehiclesatbasepoint)
@@ -44,6 +55,27 @@
 <br />`2: STRING- role in vehicle: "driver", "gunner", "commander", "cargo", "turret1"`
 <br />`OUTPUT:NULL`
 <br /><br />Assign unit in given vehicle as given role.
+
+##### dzn_fnc_getMissionParametes
+`call dzn_fnc_getMissionParametes`
+<br /><br />`OUTPUT: None`
+<br /><br />Convert mission parameters classes to variables of the same name
+
+##### dzn_fnc_getPosOnGivenDir
+`[getPos player, 270, 1000] call dzn_fnc_getPosOnGivenDir`
+<br /><br />`INPUT:`
+<br />`0: Pos3d 		- StartPos`
+<br />`1: Number 		- Direction from start pos`
+<br />`2: Number		- Distance from start pos`
+<br />`OUTPUT:	ARRAY Pos3d`
+<br /><br />Return position on given direction and distance from base point
+
+##### dzn_fnc_isCombatCrewAlive
+`@IsAlive = @Vehicle call dzn_fnc_isCombatCrewAlive`
+<br /><br />`INPUT:`
+<br />`0: VEHICLE		- vehicle to check`
+<br />`OUTPUT: BOOL`
+<br /><br />Check if Gunner and Commander of vehicle are alive
 
 ***
 
@@ -87,6 +119,52 @@ If no building with inner positons were found - don't move unit to any building 
 <br />`2: NUMBER (Optional) 	- Number of how many waypoits should be created from keypoints`
 <br />`OUTPUT: NULL`
 <br /><br />Creates waypoints throu 3 to 6 randomly chosen points inside area. Last will cycle.
+
+##### dzn_fnc_getHousePositions
+`@List of PositionIDs = @Building call dzn_fnc_getHousePositions`
+<br /><br />`INPUT:`
+<br />`0: OBJECT	- House to be checked`
+<br />`OUTPUT: ARRAY (list of position ids)`
+<br /><br />Return number of building positions
+
+##### dzn_fnc_getHousesNear
+`@List of buildings = [@Pos, @Distance, (@List of allowed houses), (@List of not allowed houses)] call dzn_fnc_getHousesNear`
+<br /><br />`INPUT:`
+<br />`0: POS3D			- Position to search around`
+<br />`1: NUMBER			- Distance in meters to search`
+<br />`2: ARRAY	(Optional)	- List of classnames to search (if nil - "House" will be checked)`
+<br />`3: ARRAY	(Optional)	- List of classnames to exclude `
+<br />`OUTPUT: ARRAY (list of houses)`
+<br /><br />Return list of structures with 'buildingPos'es	
+
+##### dzn_fnc_getRandomPointInZone
+`@Pos = @Array of locations call dzn_fnc_getRandomPointInZone`
+<br /><br />`INPUT:`
+<br />`0: ARRAY	- locations to find`
+<br />`OUTPUT:	ARRAY Pos3d`
+<br /><br />Return random position inside given location or locations
+
+##### dzn_fnc_getZonePosition
+`@Array of Zone positioning = (@Array of locations) call dzn_fnc_getZonePosition`
+<br /><br />`INPUT:`
+<br />`0 (ARRAY)- array of locations`
+<br />`OUTPUT:ARRAY (Pos3d, xMin, yMin, xMax, yMax)`
+<br /><br />Return central position of locations and max and min of x and y
+
+##### dzn_fnc_isInLocation
+`@In location? = [@Pos, @Array of locations] call dzn_fnc_isInLocation`
+<br /><br />`INPUT:`
+<br />`0: POS3d	- Position to check`
+<br />`1: ARRAY	- Array of locations to check`
+<br />`OUTPUT:	BOOLEAN`
+<br /><br />Return is position is in any of given location
+
+##### dzn_fnc_isInWater
+`@In water? = @Pos call dzn_fnc_isInWater`
+<br /><br />`INPUT:`
+<br />`0: OBJECT	- Position to check`
+<br />`OUTPUT: BOOLEAN`
+<br /><br />Return TRUE if position is not on surface above sea level
 
 ***
 
