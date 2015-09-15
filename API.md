@@ -1,3 +1,5 @@
+[sadas](### dzn_fnc_getValueByKey)
+
 ### dzn_fnc_getValueByKey
 `@Value = [@Array, @Key] call dzn_fnc_getValueByKey`
 
