@@ -3,9 +3,8 @@
 
 ##### dzn_fnc_getValueByKey
 `@Value = [@Array, @Key] call dzn_fnc_getValueByKey`
-
-Return value by key from key-value array (e.g. ["Gunner", ["John", 25]] - return ["John", 25] by key "Gunner")
-	0 (ARRAY)	- key-value array to search
-	1 (STRING)	- key string to found
-	OUTPUT: Value related to key (STRING, NUMBER or ARRAY)
+<br /><br />Return value by key from key-value array (e.g. ["Gunner", ["John", 25]] - return ["John", 25] by key "Gunner")
+<br />	0 (ARRAY)	- key-value array to search
+<br />	1 (STRING)	- key string to found
+<br />	OUTPUT: Value related to key (STRING, NUMBER or ARRAY)
 
