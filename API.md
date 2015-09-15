@@ -31,7 +31,7 @@
 <br /><br />Update key-value array with given value for given key.
 
 
-#### dzn_fnc_assignInVehicle
+##### dzn_fnc_assignInVehicle
 `[@Unit, @Vehicle, @Role] call dzn_fnc_assignInVehicle`
 <br /><br />`INPUT:`
 <br />`0: OBJECT- unit `
@@ -60,7 +60,7 @@
 If @Create WP passed and true - waypoint will be created for unit to hold.
 If no building with inner positons were found - don't move unit to any building (if no building near - do nothing).
 
-#### dzn_fnc_convertTriggerToLocation
+##### dzn_fnc_convertTriggerToLocation
 `@Location = [@Trigger, @Delete trigger?] call dzn_fnc_convertTriggerToLocation`
 <br /><br />`INPUT:`
 <br />`0 (Trigger)		- reference trigger`
@@ -68,7 +68,7 @@ If no building with inner positons were found - don't move unit to any building 
 <br />`OUTPUT: Location`
 <br /><br />Convert given trigger to location of same size/shape.
 
-#### dzn_fnc_createPathFromKeypoints
+##### dzn_fnc_createPathFromKeypoints
 `[@Group, @Array of keypoints, (@Number of points)] call dzn_fnc_createPathFromKeypoints`
 <br /><br />`INPUT:`
 <br />`0: GROUP		- Group which will get waypoints`
@@ -77,7 +77,7 @@ If no building with inner positons were found - don't move unit to any building 
 <br />`OUTPUT: NULL`
 <br /><br />Creates waypoints throu 3 to 6 randomly chosen keypoints. Last will cycle.
 
-#### dzn_fnc_createPathFromRandom
+##### dzn_fnc_createPathFromRandom
 `[@Group, @Array of locations, (@Number of points)] spawn dzn_fnc_createPathFromRandom`
 <br /><br />`INPUT:`
 <br />`0: GROUP		- Group which will get waypoints`
