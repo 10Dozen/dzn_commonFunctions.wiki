@@ -1,4 +1,4 @@
-## dzn_fnc_getValueByKey
+### dzn_fnc_getValueByKey
 `@Value = [@Array, @Key] call dzn_fnc_getValueByKey`
 
 Return value by key from key-value array (e.g. ["Gunner", ["John", 25]] - return ["John", 25] by key "Gunner")
@@ -7,7 +7,7 @@ Return value by key from key-value array (e.g. ["Gunner", ["John", 25]] - return
 	OUTPUT: Value related to key (STRING, NUMBER or ARRAY)
 
 
-## dzn_fnc_getValueByKe22y
+### dzn_fnc_getValueByKe22y
 `@Value = [@Array, @Key] call dzn_fnc_getValueByKey`
 
 Return value by key from key-value array (e.g. ["Gunner", ["John", 25]] - return ["John", 25] by key "Gunner")
