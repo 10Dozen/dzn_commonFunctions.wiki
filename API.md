@@ -43,8 +43,8 @@
 <br />`OUTPUT:NULL`
 <br /><br />Assign unit in given vehicle as given role.
 
-
 ***
+
 #### Area Functions
 
 ##### dzn_fnc_assignInBuilding
@@ -87,6 +87,7 @@ If no building with inner positons were found - don't move unit to any building 
 <br /><br />Creates waypoints throu 3 to 6 randomly chosen points inside area. Last will cycle.
 
 ***
+
 #### Base Functions
 
 ##### dzn_fnc_deployVehiclesAtBasepoint
@@ -102,7 +103,9 @@ If no building with inner positons were found - don't move unit to any building 
 <br /><br />Spawn given units at positions of objects synchronized with core object. Direction of spawned objects is the direction of synchronized object.
 
 ***
+
 #### Environment Functions
 
 ***
+
 #### Inventory Functions
