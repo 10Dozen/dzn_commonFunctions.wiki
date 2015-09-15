@@ -1,5 +1,31 @@
-[sadas](### dzn_fnc_getValueByKey)
+[dzn_fnc_getValueByKey](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_getvaluebykey)
 
+asf
+asf
+as
+fas
+f
+asf
+asf
+
+asf
+asf
+asf
+asf
+as
+fa
+sf
+asf
+a
+as
+f
+
+a
+sfas
+f
+asf
+as
+f
 ### dzn_fnc_getValueByKey
 `@Value = [@Array, @Key] call dzn_fnc_getValueByKey`
 
