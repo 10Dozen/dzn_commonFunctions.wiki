@@ -1,5 +1,6 @@
 * [dzn_fnc_getMapGrid](https://github.com/10Dozen/dzn_commonFunctions/wiki/Map-Functions#dzn_fnc_getmapgrid)
-* [dzn_fnc_getPosOnMapGrid]
+* [dzn_fnc_getPosOnMapGrid](https://github.com/10Dozen/dzn_commonFunctions/wiki/Map-Functions#dzn_fnc_createmarkericon)
+
 ***
 
 ##### dzn_fnc_getMapGrid
@@ -23,6 +24,10 @@ Convert Map Grid string to Pos 3d at 0 height ATL (e.g. "0123 5432" to [1230, 54
 <br /><br />`INPUT:`
 <br />`0: STRING		- Name for the created marker`
 <br />`1: POS3d			- Position of the marker`
-<br />`OUTPUT: MARKER`
+<br />`2: STRING		- Marker icon`
+<br />`2: STRING		- Marker color`
+<br />`2: STRING		- Marker text`
+<br />`2: BOOLEAN		- Create local marker?`
+<br />`OUTPUT: Marker`
 
-Convert Map Grid string to Pos 3d at 0 height ATL (e.g. "0123 5432" to [1230, 54320, 0])
+Create icon marker.
