@@ -1,5 +1,6 @@
 * [dzn_fnc_getMapGrid](https://github.com/10Dozen/dzn_commonFunctions/wiki/Map-Functions#dzn_fnc_getmapgrid)
-* [dzn_fnc_getPosOnMapGrid](https://github.com/10Dozen/dzn_commonFunctions/wiki/Map-Functions#dzn_fnc_createmarkericon)
+* [dzn_fnc_getPosOnMapGrid](https://github.com/10Dozen/dzn_commonFunctions/wiki/Map-Functions#dzn_fnc_getposonmapgrid)
+* [dzn_fnc_createMarkerIcon](https://github.com/10Dozen/dzn_commonFunctions/wiki/Map-Functions#dzn_fnc_createmarkericon)
 
 ***
 
