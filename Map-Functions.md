@@ -1,4 +1,4 @@
-* [dzn_fnc_getMapGrid](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_assigninbuilding)
+* [dzn_fnc_getMapGrid](https://github.com/10Dozen/dzn_commonFunctions/wiki/Map-Functions#dzn_fnc_getmapgrid)
 
 ***
 
