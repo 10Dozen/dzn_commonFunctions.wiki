@@ -27,36 +27,28 @@ Reduce View Distance and View Object Distance of the player. Limited to 1 km of 
 <br />Default step is [1000, 500].
 
 ##### dzn_fnc_setDateTime
-`[(@ViewDistance add), (@ViewObjectDistance add)] call dzn_fnc_addViewDistance`
+`[@Daytime(0...24) , @Month (0..12), @Year(YYYY), @Day(1...28)] call dzn_fnc_setDateTime`
 <br /><br />`INPUT:`
-<br />`0: NUMBER - Meters to reduce to View Distance`
-<br />`0: NUMBER - Meters to reduce to View Object Distance`
+<br />`0: NUMBER or "RANDOM" - Number of daytime hour. "Random" to randomize 1...24.`
+<br />`1: NUMBER or "RANDOM"- Number of the month. "Random" to randomize 1...12.`
+<br />`2: NUMBER - Year.`
+<br />`3: NUMBER (optional) - Day of the month. Randomized 1...28 if not passed.`
 <br />`OUTPUT: NULL`
 
-Reduce View Distance and View Object Distance of the player. Limited to 15 km of view Distance and 7.5km of view object distance.
+Set Date according to selected/randomized date-time.
 
 ##### dzn_fnc_setFog
-`@Marker = [@MarkerName, @MarkerPos, @Icon, @Color, @Text, @IsLocal] call dzn_fnc_createMarkerIcon`
+`@FogType call dzn_fnc_setFog`
 <br /><br />`INPUT:`
-<br />`0: STRING		- Name for the created marker`
-<br />`1: POS3d			- Position of the marker`
-<br />`2: STRING		- Marker icon`
-<br />`2: STRING		- Marker color`
-<br />`2: STRING		- Marker text`
-<br />`2: BOOLEAN		- Create local marker?`
-<br />`OUTPUT: Marker`
+<br />`0: STRING or NUMBER		- {"Random","No","Light","Heavy"} or {0,1,2,3}`
+<br />`OUTPUT: NULL`
 
-Create icon marker.
+[ServerSide] Set Fog according to given fog type (string or index).
 
 ##### dzn_fnc_setWeather
-`@Marker = [@MarkerName, @MarkerPos, @Icon, @Color, @Text, @IsLocal] call dzn_fnc_createMarkerIcon`
+`@WeatherType call dzn_fnc_setWeather`
 <br /><br />`INPUT:`
-<br />`0: STRING		- Name for the created marker`
-<br />`1: POS3d			- Position of the marker`
-<br />`2: STRING		- Marker icon`
-<br />`2: STRING		- Marker color`
-<br />`2: STRING		- Marker text`
-<br />`2: BOOLEAN		- Create local marker?`
-<br />`OUTPUT: Marker`
+<br />`0: STRING or NUMBER	- {"Random","Clear","Cloudy","Overcast","Rain","Storm"} or {0,1,2,3,4,5}`
+<br />`OUTPUT: NULL`
 
-Create icon marker.
+[ServerSide] Set and broadcast Weather according to given weather type (string or index).
