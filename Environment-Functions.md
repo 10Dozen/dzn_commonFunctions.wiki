@@ -1,8 +1,8 @@
-* [dzn_fnc_addViewDistance](https://github.com/10Dozen/dzn_commonFunctions/wiki/Environment-Functions#dzn_fnc_addViewDistance)
-* [dzn_fnc_reduceViewDistance](https://github.com/10Dozen/dzn_commonFunctions/wiki/Environment-Functions#dzn_fnc_reduceViewDistance)
-* [dzn_fnc_setDateTime](https://github.com/10Dozen/dzn_commonFunctions/wiki/Environment-Functions#dzn_fnc_setDateTime)
-* [dzn_fnc_setFog](https://github.com/10Dozen/dzn_commonFunctions/wiki/Environment-Functions#dzn_fnc_setFog)
-* [dzn_fnc_setWeather](https://github.com/10Dozen/dzn_commonFunctions/wiki/Environment-Functions#dzn_fnc_setWeather)
+* [dzn_fnc_addViewDistance](https://github.com/10Dozen/dzn_commonFunctions/wiki/Environment-Functions#dzn_fnc_addviewdistance)
+* [dzn_fnc_reduceViewDistance](https://github.com/10Dozen/dzn_commonFunctions/wiki/Environment-Functions#dzn_fnc_reduceviewdistance)
+* [dzn_fnc_setDateTime](https://github.com/10Dozen/dzn_commonFunctions/wiki/Environment-Functions#dzn_fnc_setdatetime)
+* [dzn_fnc_setFog](https://github.com/10Dozen/dzn_commonFunctions/wiki/Environment-Functions#dzn_fnc_setfog)
+* [dzn_fnc_setWeather](https://github.com/10Dozen/dzn_commonFunctions/wiki/Environment-Functions#dzn_fnc_setweather)
 
 ***
 
