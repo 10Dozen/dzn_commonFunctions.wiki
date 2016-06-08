@@ -14,12 +14,20 @@
 
 
 ##### dzn_fnc_ShowChooseDialog
-`@Pos3d = @MapGrid(String) call dzn_fnc_getPosOnMapGrid`
+`@DialogResult = [@DialogLabel, @ListOfInputs] call dzn_fnc_ShowChooseDialog`
 <br /><br />`INPUT:`
-<br />`0: STRING		- Map grid string (e.g. "0123 4567")`
-<br />`OUTPUT: Pos 3d (ATL)`
+<br />`0: STRING		- dialog label`
+<br />`1: ARRAY			- array of inputs in format:`
+<br />`			[@DropdownLabel (STRING), [ @Option1 (STRING), @Option2 (STRING)]] - dropdown input`
+<br />`			[@DInputLabel (STRING), []]`
+<br />`OUTPUT: An array containing the indices of each of the values chosen, or a null object if nothing was selected.`
 
-Convert Map Grid string to Pos 3d at 0 height ATL (e.g. "0123 5432" to [1230, 54320, 0])
+Show dialog with Dropdowns and/or Text inputs
+<br />    
+
+    DialogResult = ["Dialog Title",[["DropdownLabel", ["Option1", "Option2", "Option3", "Option4"]]]] call dzn_fnc_ShowChooseDialog;
+    DialogResult = ["Dialog Title",[["InputLabel", []]]] call dzn_fnc_ShowChooseDialog;
+
 
 ##### dzn_fnc_ShowMessage
 `[@Text or [@Text1,@Text2], @Position_Template or [@Array of XY, @DialogWidth(Chars)], @BG_Color, @Duration or @ConditionToHide] call dzn_fnc_ShowMessage`
