@@ -1,10 +1,10 @@
 ##### Common Functions
-* [dzn_fnc_getValueByKey](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_getvaluebykey)
-* [dzn_fnc_setValueByKey](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_setvaluebykey)
-* [dzn_fnc_assignInVehicle](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_assigninvehicle)
-* [dzn_fnc_getMissionParametes](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_getmissionparametes)
-* [dzn_fnc_getPosOnGivenDir](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_getposongivendir)
-* [dzn_fnc_isCombatCrewAlive](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_iscombatcrewalive)
+* [dzn_fnc_getValueByKey](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_getvaluebykey)
+* [dzn_fnc_setValueByKey](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_setvaluebykey)
+* [dzn_fnc_assignInVehicle](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_assigninvehicle)
+* [dzn_fnc_getMissionParametes](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_getmissionparametes)
+* [dzn_fnc_getPosOnGivenDir](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_getposongivendir)
+* [dzn_fnc_isCombatCrewAlive](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_iscombatcrewalive)
 * [dzn_fnc_getComposition](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_getcomposition)
 * [dzn_fnc_setComposition](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_setcomposition)
 
