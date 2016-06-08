@@ -56,3 +56,37 @@
 <br />`0: VEHICLE		- vehicle to check`
 <br />`OUTPUT: BOOL`
 <br /><br />Check if Gunner and Commander of vehicle are alive
+
+##### dzn_fnc_getComposition
+`[@Pos3d OR @Object, @Radius] call dzn_fnc_getComposition`
+<br /><br />`INPUT:`
+<br />`0: Array or Oobject 	- anchor position or object`
+<br />`1: Number 		- radius in meters`
+<br />`OUTPUT:	Composition array (in format [ 
+			@Classname
+			, @DirFromBasePoint
+			, @DistanceFromBasepoint
+			, @Orientation
+			, @Height
+			, @SimalationEnabled
+			, @CodeToExecute  ( {} by default )
+			, @StickedToSurface (true by default)
+		])`
+<br /><br />Creates composition array to spawn via dzn_fnc_setComposition. Basepoint is aligned directly North (000). Array is copied to clipboard as well.
+
+##### dzn_fnc_setComposition
+`[ @BasicPointObject OR [@Pos, @Direction], @CompositionArray] call dzn_fnc_setComposition`
+<br /><br />`INPUT:`
+<br />`0: Array or Oobject 	- anchor [Position, Direction] or object`
+<br />`1: Array 		- Composition array (in format [`
+<br />` 		0 @Classname (STRING)`
+<br />` 		1 , @DirFromBasePoint (NUMBER) - relative direction from basepoint to object`
+<br />` 		2 , @DistanceFromBasepoint (NUMBER) - relative distance from basepoint to object`
+<br />` 		3 , @Orientation (NUMBER) - direction of objects`
+<br />` 		4 , @Height (NUMBER) - height of objects above the ground level`
+<br />` 		5 , @SimalationEnabled (BOOL) - is simulation enabled for object`
+<br />` 		6 , @CodeToExecute (CODE) - code to execute, where _this will refer to object`
+<br />` 		7 , @StickedToSurface (BOOL) - if true or not given - stick object to surface normal, if false - place like flat`
+<br />`	]`
+<br />`OUTPUT:	Array (list of spawned Objects)`
+<br /><br />Creates composition array to spawn via dzn_fnc_setComposition. Basepoint is aligned directly North (000).
