@@ -1,6 +1,6 @@
 ##### Inventory Functions
 * [dzn_fnc_getItemDisplayName](https://github.com/10Dozen/dzn_commonFunctions/wiki/Inventory-Functions#dzn_fnc_getitemdisplayname)
-* [dzn_fnc_getVehicleDisplayName](https://github.com/10Dozen/dzn_commonFunctions/wiki/Inventory-Functions#dzn_fnc_getVehicleDisplayName)
+* [dzn_fnc_getVehicleDisplayName](https://github.com/10Dozen/dzn_commonFunctions/wiki/Inventory-Functions#dzn_fnc_getvehicledisplayname)
 
 ***
 
