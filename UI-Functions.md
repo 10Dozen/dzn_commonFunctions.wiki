@@ -6,11 +6,18 @@
 ***
 
 ##### dzn_fnc_ShowBasicDialog
-`@MapGrid(String) = @Pos2d/3d call dzn_fnc_getMapGrid;`
+`@DialogResult = [[@Text, @BG_Color], [@Button1Text, @Button1_BG_Color, @Button1TextColor], [@Button2Text, @Button2_BG_Color, @Button2TextColor]] call dzn_fnc_ShowBasicDialog;`
 <br /><br />`INPUT:`
-<br />`0: POS2D/POS3d		- Position 2d/3d`
-<br />`OUTPUT: STRING`
-<br /><br />Return map grid position (10 m accuracy) in format XXXX YYYY (e.g. [1234.23, 54321.23, 32.322] to "0123 5432")
+<br />`0: ARRAY		- Array of the Text (STRING) and Array of Background color params (in format [@Red, @Green, @Blue, @Alpha] (0.0 to 1.0))
+<br />`1: ARRAY		- Array of OK-button label text (STRING), OK-button color params and OK-button text color params
+<br />`2: ARRAY		- Array of CANCEL-button label text (STRING), CANCEL-button color params and CANCEL-button text color params
+<br />`OUTPUT: BOOLEAN (user choice)`
+<br /><br />Show "OK"/"Yes-No" dialog and return user choice. If BG_color/textColor arguments are not passed -- defaults are used.
+<br />    
+
+    [] spawn {Result = [["Do you agree?"], ["Yes"], ["No"]] call dzn_fnc_ShowBasicDialog;};
+    [] spawn {Result = [["Do you agree?", [.2,.1,.1,.5]], ["Yes"], ["No"]] call dzn_fnc_ShowBasicDialog;};
+    [] spawn {Result = [["<t color='#AAAAAA' align='left'>Do you agree?</t>", [.2,.1,.1,.5]], ["Yes", [.0,.4,.1,.5]], ["No",[.4,.0,.0,.5]]] call dzn_fnc_ShowBasicDialog;};
 
 
 ##### dzn_fnc_ShowChooseDialog
