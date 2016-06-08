@@ -1,14 +1,14 @@
 ##### Area Functions
-* [dzn_fnc_assignInBuilding](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_assigninbuilding)
-* [dzn_fnc_convertTriggerToLocation](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_converttriggertolocation)
-* [dzn_fnc_createPathFromKeypoints](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_createpathfromkeypoints)
-* [dzn_fnc_createPathFromRandom](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_createpathfromrandom)
-* [dzn_fnc_getHousePositions](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_gethousepositions)
-* [dzn_fnc_getHousesNear](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_gethousesnear)
-* [dzn_fnc_getRandomPointInZone](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_getrandompointinzone)
-* [dzn_fnc_getZonePosition](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_getzoneposition)
-* [dzn_fnc_isInLocation](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_isinlocation)
-* [dzn_fnc_isInWater](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_isinwater)
+* [dzn_fnc_assignInBuilding](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_assigninbuilding)
+* [dzn_fnc_convertTriggerToLocation](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_converttriggertolocation)
+* [dzn_fnc_createPathFromKeypoints](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_createpathfromkeypoints)
+* [dzn_fnc_createPathFromRandom](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_createpathfromrandom)
+* [dzn_fnc_getHousePositions](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_gethousepositions)
+* [dzn_fnc_getHousesNear](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_gethousesnear)
+* [dzn_fnc_getRandomPointInZone](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_getrandompointinzone)
+* [dzn_fnc_getZonePosition](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_getzoneposition)
+* [dzn_fnc_isInLocation](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_isinlocation)
+* [dzn_fnc_isInWater](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_isinwater)
 
 ***
 
