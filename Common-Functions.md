@@ -5,8 +5,8 @@
 * [dzn_fnc_getMissionParametes](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_getmissionparametes)
 * [dzn_fnc_getPosOnGivenDir](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_getposongivendir)
 * [dzn_fnc_isCombatCrewAlive](https://github.com/10Dozen/dzn_commonFunctions/wiki/API#dzn_fnc_iscombatcrewalive)
-
-
+* [dzn_fnc_getComposition](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_getcomposition)
+* [dzn_fnc_setComposition](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_setcomposition)
 ***
 
 #### Common Functions
@@ -89,4 +89,4 @@
 <br />` 		7 , @StickedToSurface (BOOL) - if true or not given - stick object to surface normal, if false - place like flat`
 <br />`	]`
 <br />`OUTPUT:	Array (list of spawned Objects)`
-<br /><br />Creates composition array to spawn via dzn_fnc_setComposition. Basepoint is aligned directly North (000).
+<br /><br />Spawn Composition array objects at given anchor point, aligned given direction.
