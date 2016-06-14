@@ -8,9 +8,9 @@
 ##### dzn_fnc_ShowBasicDialog
 `@DialogResult = [[@Text, @BG_Color], [@Button1Text, @Button1_BG_Color, @Button1TextColor], [@Button2Text, @Button2_BG_Color, @Button2TextColor]] call dzn_fnc_ShowBasicDialog;`
 <br /><br />`INPUT:`
-<br />`0: ARRAY		- Array of the Text (STRING) and Array of Background color params (in format [@Red, @Green, @Blue, @Alpha] (0.0 to 1.0))
+<br />`0: ARRAY		- Array of the Text (STRING) and Array of Background color params (in format [@Red, @Green, @Blue, @Alpha] (0.0 to 1.0))`
 <br />`1: ARRAY		- Array of OK-button label text (STRING), OK-button color params and OK-button text color params
-<br />`2: ARRAY		- Array of CANCEL-button label text (STRING), CANCEL-button color params and CANCEL-button text color params
+<br />`2: ARRAY		- Array of CANCEL-button label text (STRING), CANCEL-button color params and CANCEL-button text color params`
 <br />`OUTPUT: BOOLEAN (user choice)`
 <br /><br />Show "OK"/"Yes-No" dialog and return user choice. If BG_color/textColor arguments are not passed -- defaults are used.
 <br />    
