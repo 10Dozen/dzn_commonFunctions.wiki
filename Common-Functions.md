@@ -1,6 +1,7 @@
 ##### Common Functions
 * [dzn_fnc_getValueByKey](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_getvaluebykey)
 * [dzn_fnc_setValueByKey](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_setvaluebykey)
+* [dzn_fnc_setVars](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_setvars)
 * [dzn_fnc_assignInVehicle](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_assigninvehicle)
 * [dzn_fnc_getMissionParametes](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_getmissionparametes)
 * [dzn_fnc_getPosOnGivenDir](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_getposongivendir)
@@ -27,6 +28,15 @@
 <br />`2 (STRING, NUMBER or ARRAY) - new value to be set`
 <br />`OUTPUT: None`
 <br /><br />Update key-value array with given value for given key.
+
+##### dzn_fnc_setVars
+`[ @Object, [ [@Varname, @Value, @Global], ... ], @Override ] call dzn_fnc_setVars dzn_fnc_setVars`
+<br /><br />`INPUT:`
+<br />`0: OBJECT	- Object to apply variables`
+<br />`1: ARRAY	- array of variables to apply in format [[@Varname(STRING), @Value(ANY), @Global(BOOL)]], e.g. [["name", "John Doe", false]]`
+<br />`2: BOOL	- (optional) force override variable. True if not passed - overrides existing variable, false - do not override.`
+<br />`OUTPUT: NULL`
+<br /><br />Apply a list of variables to given object. If @Override = false - doesn't update existing variables.
 
 ##### dzn_fnc_assignInVehicle
 `[@Unit, @Vehicle, @Role] call dzn_fnc_assignInVehicle`
