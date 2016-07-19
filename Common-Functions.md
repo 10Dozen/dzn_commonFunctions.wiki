@@ -8,6 +8,8 @@
 * [dzn_fnc_isCombatCrewAlive](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_iscombatcrewalive)
 * [dzn_fnc_getComposition](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_getcomposition)
 * [dzn_fnc_setComposition](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_setcomposition)
+* [dzn_fnc_createVehicle](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_createvehicle)
+* [dzn_fnc_createVehicleCrew](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_createvehiclecrew)
 
 ***
 
@@ -101,3 +103,23 @@
 <br />`	]`
 <br />`OUTPUT:	Array (list of spawned Objects)`
 <br /><br />Spawn Composition array objects at given anchor point, aligned given direction.
+
+##### dzn_fnc_createVehicle
+`@Object = [ @Object or [@Pos, @Dir], @Classname, @Kit] call dzn_fnc_createVehicle dzn_fnc_createVehicle`
+<br /><br />`INPUT:`
+<br />`0: OBJECT or ARRAY	- reference object or [ Position, Direction ]`
+<br />`1: STRING	- classname of the vehicle`
+<br />`2: STRING	- dzn_gear kit name`
+<br />`OUTPUT: OBJECT (created vehicle)`
+<br /><br />Safely creates unit on given position, sets direction.
+
+##### dzn_fnc_createVehicleCrew
+`@Group = [@Vehicle, @Side,  @Roles, @Kit, @Skill] call dzn_fnc_createVehicleCrew dzn_fnc_createVehicleCrew`
+<br /><br />`INPUT:`
+<br />`0: OBJECT	- vehicle to apply crew`
+<br />`1: SIDE	- side of the unit`
+<br />`2: ARRAY of strings	- array of roles in vehicle: "driver", "gunner", "commander", "cargo", "turret1" (e.g. ["driver", "gunner"])`
+<br />`3: STRING	- (optional) name of the dzn_gear kit`
+<br />`4: NUMBER	- (optional) skill level of the crew`
+<br />`OUTPUT: GROUP (crew group)`
+<br /><br />Create given crew roles and assign them in given vehicle. Optional dzn_gear kit may be assigned.
