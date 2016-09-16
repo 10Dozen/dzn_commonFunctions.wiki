@@ -37,10 +37,10 @@ Show dialog with Dropdowns and/or Text inputs
 
 
 ##### dzn_fnc_ShowMessage
-`[@Text or [@Text1,@Text2], @Position_Template or [@Array of XY, @DialogWidth(Chars)], @BG_Color, @Duration or @ConditionToHide] call dzn_fnc_ShowMessage`
+`[@Text or [@Text1,@Text2], @Position_Template or [@X, @Y, @DialogWidth(Chars), @LineHeight], @BG_Color, @Duration or @ConditionToHide] call dzn_fnc_ShowMessage`
 <br /><br />`INPUT:`
 <br />`0: STRING or ARRAY	- Text or array of lines to be shown (each line will be displayed as separate line)`
-<br />`1: STRING or ARRAY	- Template of message ("TOP","MIDDLE","BOTTOM","HINT") or Array in format [X, Y, Width in chars] (all numbers)`
+<br />`1: STRING or ARRAY	- Template of message ("TOP","MIDDLE","BOTTOM","HINT") or Array in format [X, Y, Width in chars, LineHeight (0.04 by default)] (all numbers)`
 <br />`2: ARRAY			- Color and transperency of background in format [@Red, @Green, @Blue, @Alpha] (0.0 to 1.0) `
 <br />`3: NUMBER or STRING	- Condition to hide message. Can be time (NUMBER) in seconds or condition (STRING)`
 <br />`OUTPUT: NULL`
