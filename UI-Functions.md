@@ -2,6 +2,7 @@
 * [dzn_fnc_ShowChooseDialog](https://github.com/10Dozen/dzn_commonFunctions/wiki/UI-Functions#dzn_fnc_showchoosedialog)
 * [dzn_fnc_ShowMessage](https://github.com/10Dozen/dzn_commonFunctions/wiki/UI-Functions#dzn_fnc_showmessage)
 * [dzn_fnc_CountTextLines](https://github.com/10Dozen/dzn_commonFunctions/wiki/UI-Functions#dzn_fnc_counttextlines)
+* [dzn_fnc_ShowProgressBar](https://github.com/10Dozen/dzn_commonFunctions/wiki/UI-Functions#dzn_fnc_showprogressbar)
 
 ***
 
@@ -54,6 +55,9 @@ Show message of text or StructuredText as given template or at X,Y GUI position.
     [ ["<t color='#AAAAAA' align='left'>Hello Kitty</t><br />Hello Again<br /><t color='#AAAAAA' align='right'>Hello Kitty-Kitty</t><br />Hello-Hello"] ] call dzn_fnc_ShowMessage;
     ["Hello Kitty", "TOP", [0,0,.2,.8], 5] call dzn_fnc_ShowMessage;
     ["Hello Kitty", "MIDDLE", [0,0,.2,.8], "A > 0"] call dzn_fnc_ShowMessage;
+
+##### dzn_fnc_ShowProgressBar
+
 
 
 ##### dzn_fnc_CountTextLines
