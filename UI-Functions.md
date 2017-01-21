@@ -65,8 +65,8 @@ Show message of text or StructuredText as given template or at X,Y GUI position.
 <br />`3: (Optional)STRING or ARRAY	- Template name ("TOP","BOTTOM") or array of [X,Y,Width,Height] of progress bar. Default is "BOTTOM"`
 <br />`4: (Optional)CODE	- Code to execute as progress bar reaches final step. Default is {}`
 <br />`5: (Optional)ANY	- List of arguments or single argument to pass into code on finish. Can be reffered as _this. Default is nil.`
-<br />`OUTPUT: NONE`
-<br /><br />Display customizable Progress bar. 0 is treated as initial step (so StartStep 1 means that at least 1 step was done already). Code can be executed (spawned) on finish, _this is referense for arguments array
+<br />`OUTPUT: NULL`
+<br /><br />Displays customizable Progress bar. 0 is treated as initial step (so StartStep 1 means that at least 1 step was done already). Code can be executed (spawned) on finish, _this is referense for arguments array
 
 ##### dzn_fnc_CountTextLines
 `@Number = [@Text, @LineWidth] call dzn_fnc_countTextLines`
