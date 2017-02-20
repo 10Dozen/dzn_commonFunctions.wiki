@@ -10,7 +10,7 @@
 * [dzn_fnc_setComposition](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_setcomposition)
 * [dzn_fnc_createVehicle](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_createvehicle)
 * [dzn_fnc_createVehicleCrew](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_createvehiclecrew)
-* [dzn_fnc_ccUnits](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_ccunits)
+* [dzn_fnc_playAnimLoop](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_playanimloop)
 
 ***
 
@@ -125,11 +125,12 @@
 <br />`OUTPUT: GROUP (crew group)`
 <br /><br />Create given crew roles and assign them in given vehicle. Optional dzn_gear kit may be assigned.
 
-##### dzn_fnc_ccUnits
-`@Result = [@Conditions, @Operator, @Value] call dzn_fnc_ccUnits`
+##### dzn_fnc_playAnimLoop
+`[@Unit, @Animation, @Condition, @IsGlobal] call dzn_fnc_playAnimLoop`
 <br /><br />`INPUT:`
-<br />`0: ARRAY	- array of conditions in format [@Trigger or @Array of triggers (OBJECT or ARRAY), @Side (SIDE), @Custom conditions (STRING)]`
-<br />`1: STRING	- Comparsion operator: "==", "!=", ">", ">=", "<", "<="`
-<br />`2: NUMBER	- Number to compare`
-<br />`OUTPUT: BOOLEAN`
-<br /><br />Count all units in given area (or from all map if list of triggers not passed) and compare with given value via operator.
+<br />`0: OBJECT	- Unit animation will be applied to`
+<br />`1: STRING	- Name of the animation`
+<br />`2: STRING	- Condition to loop animation (_this as reference to unit)`
+<br />`3: BOOLEAN	- Is global execution needed`
+<br />`OUTPUT: `
+<br /><br />Run looped animation until condition return True.
