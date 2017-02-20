@@ -9,6 +9,8 @@
 * [dzn_fnc_getZonePosition](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_getzoneposition)
 * [dzn_fnc_isInLocation](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_isinlocation)
 * [dzn_fnc_isInWater](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_isinwater)
+* [dzn_fnc_ccUnits](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_ccunits)
+* [dzn_fnc_ccPlayers](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_ccplayers)
 
 ***
 
@@ -98,3 +100,21 @@ If no building with inner positons were found - don't move unit to any building 
 <br />`0: OBJECT	- Position to check`
 <br />`OUTPUT: BOOLEAN`
 <br /><br />Return TRUE if position is not on surface above sea level
+
+##### dzn_fnc_ccUnits
+`@Result = [@Conditions, @Operator, @Value] call dzn_fnc_ccUnits`
+<br /><br />`INPUT:`
+<br />`0: ARRAY	- array of conditions in format [@Trigger or @Array of triggers (OBJECT or ARRAY), @Side (SIDE), @Custom conditions (STRING)], where _x is the reference to units`
+<br />`1: STRING	- Comparsion operator: "==", "!=", ">", ">=", "<", "<="  (if "" or not passed -- function will return list of the units that match conditions)`
+<br />`2: NUMBER	-  Number to compare (if -1 or not passed -- function will return list of the units that match conditions)`
+<br />`OUTPUT: BOOLEAN`
+<br /><br />Count all units in given area (or from all map if list of triggers not passed) and compare with given value via operator. OR return list of the units which match conditions
+
+##### dzn_fnc_ccPlayers
+`@Result = [@Conditions, @Operator, @Value] call dzn_fnc_ccPlayers`
+<br /><br />`INPUT:`
+<br />`0: ARRAY	- array of conditions in format [@Trigger or @Array of triggers (OBJECT or ARRAY), @Custom conditions (STRING)], where _x is the reference to units`
+<br />`1: STRING	- Comparsion operator: "==", "!=", ">", ">=", "<", "<="  (if "" or not passed -- function will return list of the units that match conditions)`
+<br />`2: NUMBER	- Number to compare (if -1 or not passed -- function will return list of the units that match conditions)`
+<br />`OUTPUT: BOOLEAN`
+<br /><br />Count all players in given area (or from all map if list of triggers not passed) and compare with given value via operator. OR return list of the units which match conditions
