@@ -11,6 +11,7 @@
 * [dzn_fnc_createVehicle](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_createvehicle)
 * [dzn_fnc_createVehicleCrew](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_createvehiclecrew)
 * [dzn_fnc_playAnimLoop](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_playanimloop)
+* [dzn_fnc_selectAndRemove](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_selectandremove)
 
 ***
 
@@ -134,3 +135,10 @@
 <br />`3: BOOLEAN	- Is global execution needed`
 <br />`OUTPUT: `
 <br /><br />Run looped animation until condition return True.
+
+##### dzn_fnc_selectAndRemove
+`@Element = @Array call dzn_fnc_selectAndRemove`
+<br /><br />`INPUT:`
+<br />`0: ARRAY	- Array`
+<br />`OUTPUT: ANY (array element)`
+<br /><br />Select random element, remove it from array and return selected element
