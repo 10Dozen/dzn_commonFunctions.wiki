@@ -112,10 +112,10 @@ If no building with inner positons were found - don't move unit to any building 
 <br /><br />Count all units in given area (or from all map if list of triggers not passed) and compare with given value with operator. OR return list of the units which match conditions
 
 ##### dzn_fnc_ccPlayers
-`@Result = [@Conditions, @Operator, @Value] call dzn_fnc_ccPlayers`
+`@Result = [@Area, @CustomCondition, @OperatorAndValue] call dzn_fnc_ccPlayers`
 <br /><br />`INPUT:`
-<br />`0: ARRAY	- array of conditions in format [@Trigger or @Array of triggers (OBJECT or ARRAY), @Custom conditions (STRING)], where _x is the reference to units`
-<br />`1: STRING	- Comparsion operator: "==", "!=", ">", ">=", "<", "<="  (if "" or not passed -- function will return list of the units that match conditions)`
-<br />`2: NUMBER	- Number to compare (if -1 or not passed -- function will return list of the units that match conditions)`
-<br />`OUTPUT: BOOLEAN`
-<br /><br />Count all players in given area (or from all map if list of triggers not passed) and compare with given value via operator. OR return list of the units which match conditions
+<br />`0: TRIGGER or List of TRIGGERS or []	- area to search (1 or several triggers). If [] - all map units will be checked`
+<br />`1: STRING	- custom conditions where _x is reference to unit ("" or nil if not used)`
+<br />`2: STRING	- comparative operator and value (e.g. "> 4", "== 15")`
+<br />`OUTPUT: OUTPUT: BOOLEAN or ARRAY`
+<br /><br />Count all units in given area (or from all map if list of triggers not passed) and compare with given value via operator. OR return list of the units which match conditions
