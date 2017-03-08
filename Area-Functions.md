@@ -102,7 +102,6 @@ If no building with inner positons were found - don't move unit to any building 
 <br /><br />Return TRUE if position is not on surface above sea level
 
 ##### dzn_fnc_ccUnits
-##### dzn_fnc_ccUnits
 `@Result = [@Area, @Side, @CustomCondition, @OperatorAndValue] call dzn_fnc_ccUnits`
 <br /><br />`INPUT:`
 <br />`0: TRIGGER or List of TRIGGERS or []	- Area to search (1 or several triggers). If [] - all map units will be checked `
