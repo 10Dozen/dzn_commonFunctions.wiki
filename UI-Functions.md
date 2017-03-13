@@ -30,9 +30,12 @@
 <br />`			[@DInputLabel (STRING), []]`
 <br />`OUTPUT: An array containing the indices of each of the values chosen, or a null object if nothing was selected.`
 
-Show dialog with Dropdowns and/or Text inputs
-<br />    
-
+Show dialog with Dropdowns and/or Text inputs.
+<br />  Return [] on Cancel.
+<br />  Return -1 for empty Input.
+<br />  Return String (input text) for non-empty Input.
+<br />  Return Number (id of selected element) for List input.
+<br />
     DialogResult = ["Dialog Title",[["DropdownLabel", ["Option1", "Option2", "Option3", "Option4"]]]] call dzn_fnc_ShowChooseDialog;
     DialogResult = ["Dialog Title",[["InputLabel", []]]] call dzn_fnc_ShowChooseDialog;
 
