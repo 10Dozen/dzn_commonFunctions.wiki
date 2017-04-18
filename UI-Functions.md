@@ -72,6 +72,46 @@ Show message of text or StructuredText as given template or at X,Y GUI position.
 <br />`OUTPUT: NULL`
 <br /><br />Displays customizable Progress bar. 0 is treated as initial step (so StartStep 1 means that at least 1 step was done already). Code can be executed (spawned) on finish, _this is referense for arguments array
 
+##### dzn_fnc_ShowAdvDialog
+`[@Item1, @Item2, ... , @ItemN] call  dzn_fnc_ShowAdvDialog`
+<br /><br />`INPUT:`
+<br />`OUTPUT: NULL`
+<br /><br />Displays dialog with selected elements and inputs, allows to read entred values (e.g. to use on button click). 	 	<br />Item types and syntax: 
+<br />    
+
+    [ 0@LineNo, 1@Type("HEADER"), 2@Title, 3@(optional)TextStyling, 4@(optional)TileStyling ]
+    [ 0@LineNo, 1@Type("LABEL"), 2@Title, 3(optional)@TextStyling, 4(optional)@TileStyling ]
+    [ 0@LineNo, 1@Type("BUTTON"), 2@Title, 3@Code, 4@(optional)TextStyling, 5@(optional)TileStyling, 6@(optional)ActiveTileStyling ]
+    [ 0@LineNo, 1@Type("DROPDOWN"), 2@ListItems, 3@(optional)ExpressionsPerItem, 4@(optional)TextStyling, 5@(optional)TileStyling ]
+    [ 0@LineNo, 1@Type("LISTBOX"), 2@ListItems, 3@(optional)ExpressionsPerItem, 4@(optional)TextStyling, 5@(optional)TileStyling ]
+    [ 0@LineNo, 1@Type("CHECKBOX"), 2@(optional)TextStyling, 3@(optional)TileStyling ]
+    [ 0@LineNo, 1@Type("INPUT"), 2@(optional)TextStyling, 3@(optional)TileStyling ]
+    [ 0@LineNo, 1@Type("SLIDER"), 2@[@Min,@Max,@Current], 3@(optional)TextStyling, 4@(optional)TileStyling ]
+    
+, where: 
+<br />    
+
+    Type (STRING) - "HEADER", "LABEL","BUTTON","DROPDOWN","LISTBOX","CHECKBOX","INPUT","SLIDER"
+    Title (STRING) - displayed name of element (label, header, button name)
+    ListItems (ARRAY) - array of elements names for DROPDOWN and LISTBOX
+    [@Min,@Max,@Current] - scalar values for SLIDER
+    Code (CODE)	 - code to execute on button click (all dialog values are available as _this. To close dialog - use closeDialog 2)
+    ExpressionsPerItem (ARRAY)	- array of code for each item in list for DROPDOWN or LISTBOX
+    TextStyling (ARRAY)		- [@ColorRGBA, @Size, @Font] of element 
+    TileStyling (ARRAY)		- [@ColorRGBA, @Height] of element's background
+    ActiveTileStyling (ARRAY)	- [@ColorRGBA, @Size, @Font] of element (INPUT) on click 
+    
+_this in Button Code is an array of values formatted as: 
+<br />    
+
+    INPUT			- [@InputText (STRING)]
+    DROPDOWN or LISTBOX	- [@SelectedItemID (SCALAR), @SelectedItemText (STRING), @ExpressionPerItem (ARRAY of CODE)]
+    CHECKBOX		- [@IsChecked (BOOL)]
+    SLIDER			- [@SelectedValue (SCALAR), [@MinimumValue (SCALAR), @MaximumValues (SCALAR)]]
+    
+
+Values are listed in order they where added (e.g. from line 0 to 5) and can be reffered as _this select 0 for 1st input item, _this select 6 for 7th input item and so on.	 	
+
 ##### dzn_fnc_CountTextLines
 `@Number = [@Text, @LineWidth] call dzn_fnc_countTextLines`
 <br /><br />`INPUT:`
