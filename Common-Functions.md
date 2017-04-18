@@ -14,8 +14,8 @@
 * [dzn_fnc_setComposition](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_setcomposition)
 * [dzn_fnc_setValueByKey](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_setvaluebykey)
 * [dzn_fnc_setVars](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_setvars)
-* [dzn_fnc_setVelocityDirAndUp]
-* [dzn_fnc_stringify]
+* [dzn_fnc_setVelocityDirAndUp](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_setvelocitydirandup)
+* [dzn_fnc_stringify](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_stringify)
 
 
 
@@ -194,6 +194,14 @@
 ***
 
 #### dzn_fnc_setVelocityDirAndUp
+`[@Object, @Direction, @Angle, @Velocity] call dzn_fnc_setVelocityDirAndUp dzn_fnc_setVelocityDirAndUp`
+<br /><br />`INPUT:`
+<br />`0: OBJECT	- Object `
+<br />`1: NUMBER	- Direction`
+<br />`2: NUMBER	- Angle from horizon (+ to up, - to down)`
+<br />`3: NUMBER	- Velocity to be given to oject in direction of it's Y-axis (forward)`
+<br />`OUTPUT: NULL`
+<br /><br />Direct object to the given direction and angle, and apply velocity (e.g. throw item)
 
 ***
 
@@ -211,43 +219,3 @@
     { code }        "{ code }"     "code"
     [A,r,r,a,y]     "[A,r,r,a,y]"  "A,r,r,a,y"
     5               "5"            "5"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
