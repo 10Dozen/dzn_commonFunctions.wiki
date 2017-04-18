@@ -6,7 +6,7 @@
 
 ***
 
-##### dzn_fnc_addViewDistance
+#### dzn_fnc_addViewDistance
 `[(@ViewDistance add), (@ViewObjectDistance add)] call dzn_fnc_addViewDistance`
 <br /><br />`INPUT:`
 <br />`0: NUMBER (optional) - Meters to add to View Distance`
@@ -16,7 +16,9 @@
 Increase View Distance and View Object Distance of the player. Limited to 15 km of view Distance and 7.5km of view object distance.
 <br />Default step is [1000, 500].
 
-##### dzn_fnc_reduceViewDistance
+***
+
+#### dzn_fnc_reduceViewDistance
 `[(@ViewDistance reduce), (@ViewObjectDistance reduce)] call dzn_fnc_addViewDistance`
 <br /><br />`INPUT:`
 <br />`0: NUMBER (optional) - Meters to reduce to View Distance`
@@ -26,7 +28,9 @@ Increase View Distance and View Object Distance of the player. Limited to 15 km 
 Reduce View Distance and View Object Distance of the player. Limited to 1 km of view Distance and 900m of view object distance.
 <br />Default step is [1000, 500].
 
-##### dzn_fnc_setDateTime
+***
+
+#### dzn_fnc_setDateTime
 `[@Daytime(0...24) , @Month (0..12), @Year(YYYY), @Day(1...28)] call dzn_fnc_setDateTime`
 <br /><br />`INPUT:`
 <br />`0: NUMBER or "RANDOM" - Number of daytime hour. "Random" to randomize 1...24.`
@@ -37,7 +41,9 @@ Reduce View Distance and View Object Distance of the player. Limited to 1 km of 
 
 Set Date according to selected/randomized date-time.
 
-##### dzn_fnc_setFog
+***
+
+#### dzn_fnc_setFog
 `@FogType call dzn_fnc_setFog`
 <br /><br />`INPUT:`
 <br />`0: STRING or NUMBER		- {"Random","No","Light","Heavy"} or {0,1,2,3}`
@@ -45,7 +51,9 @@ Set Date according to selected/randomized date-time.
 
 [ServerSide] Set Fog according to given fog type (string or index).
 
-##### dzn_fnc_setWeather
+***
+
+#### dzn_fnc_setWeather
 `@WeatherType call dzn_fnc_setWeather`
 <br /><br />`INPUT:`
 <br />`0: STRING or NUMBER	- {"Random","Clear","Cloudy","Overcast","Rain","Storm"} or {0,1,2,3,4,5}`
