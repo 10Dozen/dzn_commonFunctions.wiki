@@ -7,7 +7,7 @@
 * [dzn_fnc_getMissionParametes](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_getmissionparametes)
 * [dzn_fnc_getPosOnGivenDir](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_getposongivendir)
 * [dzn_fnc_getValueByKey](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_getvaluebykey)
-* [dzn_fnc_inString]
+* [dzn_fnc_inString](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_instring)
 * [dzn_fnc_isCombatCrewAlive](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_iscombatcrewalive)
 * [dzn_fnc_playAnimLoop](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_playanimloop)
 * [dzn_fnc_selectAndRemove](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_selectandremove)
@@ -119,6 +119,12 @@
 ***
 
 #### dzn_fnc_inString
+`[@StringToFind, @SourceString] call dzn_fnc_inString`
+<br /><br />`INPUT:`
+<br />`0: STRING	- string to be found`
+<br />`1: STRING	- string to search in`
+<br />`OUTPUT: Boolean (true when string is found)`
+<br /><br />Find a string within a string (case insensitive)
 
 ***
 
