@@ -1,5 +1,30 @@
+* [dzn_fnc_ArtilleryFiremission](https://github.com/10Dozen/dzn_commonFunctions/wiki/Support-Functions#dzn_fnc_artilleryfiremission)
 * [dzn_fnc_SelectFiremissionCharge](https://github.com/10Dozen/dzn_commonFunctions/wiki/Support-Functions#dzn_fnc_selectfiremissioncharge)
 * [dzn_fnc_CancelFiremission](https://github.com/10Dozen/dzn_commonFunctions/wiki/Support-Functions#dzn_fnc_cancelfiremission)
+
+***
+#### dzn_fnc_ArtilleryFiremission
+`[@Battery, @TargetingParams, @FireParams, @(optional)IsBarrageFire, @(optional)ConditionToRun] spawn dzn_fnc_ArtilleryFiremission`
+<br /><br />`INPUT:`
+<br />`0: OBJECT or ARRAY	- Artillery unit or List of artillery units`
+<br />`1: ARRAY or TRIGGER	- Targeting parameters as Trigger or List of Triggers, or [Pos3d, Radius] to represent area that should be attacked`
+<br />`2: ARRAY	- Array of fire parameters in format [@Number of salvos, @Delay between salvos (seconds), @(optional)Round type (from artillery unit magazines)]. For negative @Number of salvos - no magazine ammo will be spent on firing; @Delay cannot be lower than 8 seconds.`
+<br />`3: BOOL	- (optional) True for barrage fire or False to make units shoot continuously. For example, for 3 barrels battery, 2 salvos  with delay 10: (barrage) 3 shots, 10 seconds delay, 3 shots; (continuous) 1st barrel shot, 3.3 second delay, 2nd barrel shot, 3.3 second delay, 3rd barrel shot, 3.3 second delay, etc.`
+<br />`4: CODE	- (optional) Condition to allow firemission, should return BOOL(true/false). Code will be executed for each gun to decide is it able to continue firemission (_this will be the reference for the gun)`
+<br />`OUTPUT: NULL`
+<br /><br />Assign firemission to artillery units. Unit will sent shells to the randomly selected position in given target area (trigger/triggers or position and radius).  Unit may or may not use real magazines (e.g. infinite artillery firing).
+<br />`EXAMPLES:`
+<br />    
+
+    // 1 barrel, 2 salvos of HE, barrage fire each 15 seconds
+    [Mortar1, [getPos target, 25], [2, 15]] spawn dzn_fnc_artilleryFiremission;
+
+    // 2 barrels, 6 salvos of Smoke, barrage fire each 10 seconds 
+    [ [Art1,Art2], [Trg1,Trg2], [6, 10, "8Rnd_82mm_Mo_Smoke_white"]] spawn dzn_fnc_artilleryFiremission;
+
+    // 5 barrels, 12 salvos of HE, continuous fire during 12*35=420 sec (7 minutes)
+    [ [Art1, Art2, Art3, Art4, Art5], Trg1, [12, 35], false] spawn dzn_fnc_artilleryFiremission;
+
 
 ***
 
