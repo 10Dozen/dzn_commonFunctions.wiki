@@ -147,6 +147,13 @@ If no building with inner positons were found - don't move unit to any building 
 <br />`3: STRING	- comparative operator and value (e.g. "> 4", "== 15")`
 <br />`OUTPUT: BOOLEAN or ARRAY`
 <br /><br />Count all units in given area (or from all map if list of triggers not passed) and compare with given value with operator. OR return list of the units which match conditions
+<br />`EXAMPLES:`
+<br />    
+
+    _count = [ Trg1, "west", "", "< 4"] call dzn_fnc_ccUnits;
+    _count = [ [Trg1,Trg2,Trg3], "resistance", "primaryWeapon _x != ''", "> 2"] call dzn_fnc_ccUnits
+    _countAllMapUnits = [ [], "west", "", "< 4"] call dzn_fnc_ccUnits;
+    _list = [ [Trg1,Trg2,Trg3], "east"] call dzn_fnc_ccUnits
 
 ***
 
@@ -158,3 +165,10 @@ If no building with inner positons were found - don't move unit to any building 
 <br />`2: STRING	- comparative operator and value (e.g. "> 4", "== 15")`
 <br />`OUTPUT: OUTPUT: BOOLEAN or ARRAY`
 <br /><br />Count all units in given area (or from all map if list of triggers not passed) and compare with given value via operator. OR return list of the units which match conditions
+<br />`EXAMPLES:`
+<br />    
+
+    _count = [ Trg1, "", "< 4"] call dzn_fnc_ccPlayers;
+    _count = [ [Trg1,Trg2,Trg3], "primaryWeapon _x != ''", "> 2"] call dzn_fnc_ccPlayers
+    _countAllMapPlayers = [ [], "", "< 4"] call dzn_fnc_ccPlayers;
+    _list = [ [Trg1,Trg2,Trg3] ] call dzn_fnc_ccPlayers
