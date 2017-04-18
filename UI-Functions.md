@@ -167,3 +167,15 @@ Calculate how many lines of given width (in chars) contains in the given text.
     _id = [gl1, ["Gunner", 1, "PuristaLight"]], {[visiblePosition _this select 0, visiblePosition _this select 1, 5]}] call dzn_fnc_addDraw3d;
 
 
+#### dzn_fnc_RemoveDraw3d
+`@ID or @Object or [] call dzn_fnc_RemoveDraw3d`
+<br /><br />`INPUT:`
+<br />`0: SCALAR or OBJECT or ARRAY	- ID of draw3d that should be removed, or OBJECT for which all draw3d shoule be removed, or [] to remove all added draw3ds`
+<br />`OUTPUT: NULL`
+<br /><br />Removes draw3d handler by ID or Obejct; Removes all added draw3d if no argument passed 
+<br />`EXAMPLES:`
+<br /> 
+
+    155334 call dzn_fnc_RemoveDraw3d;
+    player call dzn_fnc_RemoveDraw3d;
+    [] call dzn_fnc_RemoveDraw3d;
