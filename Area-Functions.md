@@ -12,9 +12,11 @@
 * [dzn_fnc_getRandomPoint](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_getrandompoint)
 * [dzn_fnc_getRandomPointInZone](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_getrandompointinzone)
 * [dzn_fnc_getZonePosition](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_getzoneposition)
+* [dzn_fnc_isInArea2d]
 * [dzn_fnc_isInLocation](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_isinlocation)
 * [dzn_fnc_isInWater](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_isinwater)
-
+* [dzn_fnc_isPlayerInArea]
+* [dzn_fnc_isPlayerNear]
 
 ***
 
@@ -192,6 +194,17 @@ If no building with inner positons were found - don't move unit to any building 
 
 ***
 
+#### dzn_fnc_isInArea2d
+`@Boolean = [ @Object or @Pos3d to check, @Pos3d, @Distance ] call dzn_fnc_isInArea2d`
+<br /><br />`INPUT:`
+<br />`0: OBJECT or ARRAY(POS3D)	- object or position to check`
+<br />`1: ARRAY(POS3D)	- position of area's center`
+<br />`2: NUMBER	- radius of area in meters `
+<br />`OUTPUT: BOOLEAN (true - in raduis, false - out of radius)`
+<br /><br />Return True if given object or position is in given radius of given position.
+
+***
+
 #### dzn_fnc_isInLocation
 `@In location? = [@Pos, @Array of locations/triggers] call dzn_fnc_isInLocation`
 <br /><br />`INPUT:`
@@ -208,4 +221,14 @@ If no building with inner positons were found - don't move unit to any building 
 <br />`0: OBJECT	- Position to check`
 <br />`OUTPUT: BOOLEAN`
 <br /><br />Return TRUE if position is not on surface above sea level
+
+***
+
+#### dzn_fnc_isPlayerInArea
+`@Boolean = [@Area, (@Mode)] call dzn_fnc_isPlayerInArea`
+<br /><br />`INPUT:`
+<br />`0: TRIGGER or LOCATION	- trigger or location to check`
+<br />`1: STRING	- (optional) mode of return value ("bool" or "player")`
+<br />`OUTPUT: BOOLEAN (true - if there are players near) or OBJECT (player)`
+<br /><br />Return True if any player is in given area (location or trigger)
 
