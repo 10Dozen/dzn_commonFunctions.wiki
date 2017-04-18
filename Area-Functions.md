@@ -51,10 +51,10 @@ If no building with inner positons were found - don't move unit to any building 
 ***
 
 #### dzn_fnc_createPathFromRandom
-`[@Group, @Array of locations, (@Number of points)] spawn dzn_fnc_createPathFromRandom`
+`[@Group, @Array of locations/triggers, (@Number of points)] spawn dzn_fnc_createPathFromRandom`
 <br /><br />`INPUT:`
 <br />`0: GROUP		- Group which will get waypoints`
-<br />`1: ARRAY		- Array of locations`
+<br />`1: ARRAY		- Array of locations/triggers`
 <br />`2: NUMBER (Optional) 	- Number of how many waypoits should be created from keypoints`
 <br />`OUTPUT: NULL`
 <br /><br />Creates waypoints throu 3 to 6 randomly chosen points inside area. Last will cycle.
@@ -85,7 +85,7 @@ If no building with inner positons were found - don't move unit to any building 
 #### dzn_fnc_getRandomPoint
 `@Pos3d = [@Pos3d, @Radius, @(optionalHeight] call dzn_fnc_getRandomPoint`
 `@Pos3d = [@Trigger/Location, @Height] call dzn_fnc_getRandomPoint`
-`@Pos3d = [ @List of Triggers, @Height] call dzn_fnc_getRandomPoint`
+`@Pos3d = [ @List of Triggers/Locations, @Height] call dzn_fnc_getRandomPoint`
 <br /><br />`INPUT:`
 <br />`0: ARRAY or TRIGGER or LOCATION	- Pos3d array or List of Triggers/Locations or single Trigger/Location.`
 <br />`1: NUMBER	- Radius and/or Maximum height`
@@ -102,30 +102,30 @@ If no building with inner positons were found - don't move unit to any building 
 ***
 
 #### dzn_fnc_getRandomPointInZone
-`@Pos = @Array of locations call dzn_fnc_getRandomPointInZone`
+`@Pos = @Array of locations/triggers call dzn_fnc_getRandomPointInZone`
 <br /><br />`INPUT:`
-<br />`0: ARRAY	- locations to find`
+<br />`0: ARRAY	- locations/triggers to find in`
 <br />`OUTPUT:	ARRAY Pos3d`
-<br /><br />Return random position inside given location or locations
+<br /><br />Return random position inside given location/trigger or locations/triggers
 
 ***
 
 #### dzn_fnc_getZonePosition
-`@Array of Zone positioning = (@Array of locations) call dzn_fnc_getZonePosition`
+`@Array of Zone positioning = (@Array of locations/triggers) call dzn_fnc_getZonePosition`
 <br /><br />`INPUT:`
-<br />`0 (ARRAY)- array of locations`
+<br />`0 (ARRAY)- array of locations/triggers`
 <br />`OUTPUT:ARRAY (Pos3d, xMin, yMin, xMax, yMax)`
-<br /><br />Return central position of locations and max and min of x and y
+<br /><br />Return central position of locations/triggers and max and min of x and y
 
 ***
 
 #### dzn_fnc_isInLocation
-`@In location? = [@Pos, @Array of locations] call dzn_fnc_isInLocation`
+`@In location? = [@Pos, @Array of locations/triggers] call dzn_fnc_isInLocation`
 <br /><br />`INPUT:`
 <br />`0: POS3d	- Position to check`
-<br />`1: ARRAY	- Array of locations to check`
+<br />`1: ARRAY	- Array of locations/triggers to check`
 <br />`OUTPUT:	BOOLEAN`
-<br /><br />Return is position is in any of given location
+<br /><br />Return is position is in any of given locations/triggers
 
 ***
 
