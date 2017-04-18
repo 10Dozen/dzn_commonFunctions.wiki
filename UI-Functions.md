@@ -4,7 +4,8 @@
 * [dzn_fnc_ShowAdvDialog](https://github.com/10Dozen/dzn_commonFunctions/wiki/UI-Functions#dzn_fnc_showadvdialog)
 * [dzn_fnc_ShowChooseDialog](https://github.com/10Dozen/dzn_commonFunctions/wiki/UI-Functions#dzn_fnc_showchoosedialog)
 * [dzn_fnc_CountTextLines](https://github.com/10Dozen/dzn_commonFunctions/wiki/UI-Functions#dzn_fnc_counttextlines)
-
+* [dzn_fnc_AddDraw3d](https://github.com/10Dozen/dzn_commonFunctions/wiki/UI-Functions#dzn_fnc_adddraw3d)
+* [dzn_fnc_RemoveDraw3d](https://github.com/10Dozen/dzn_commonFunctions/wiki/UI-Functions#dzn_fnc_removedraw3d)
 
 ***
 
@@ -146,3 +147,23 @@ Show dialog with Dropdowns and/or Text inputs.
 <br />`OUTPUT: NUMBER (number of the lines in given text)`
 
 Calculate how many lines of given width (in chars) contains in the given text.
+
+
+#### dzn_fnc_addDraw3d
+`@ID = [@Object , [@Text, @(optional)ColorRGBA, @(optional)Size, @(optional)Font, @(optional)Align], (optional) @PositionTemplate or @PositionExpression , (optional) @VisibilityCondition , (optional) @ChangeSizeOnDistnaceExpression ] call dzn_fnc_addDraw3d dzn_fnc_addDraw3d`
+<br /><br />`INPUT:`
+<br />`0: OBJECT	- Object to attach Draw3d label`
+<br />`1: ARRAY	- Text and styling settings in format [@Text (STRING or CODE), (@ColorRGBA (ARRAY or CODE), @Size (SCALAR), @Font (STRING), @Align (STRING))].  For @Text(CODE) - code should return STRING; @ColorRGBA(CODE) - code should return ARRAY (_this is the reference to object)`
+<br />`2: STRING or CODE	- (optional) Position template ("ovehead","top","under","middle","direct") or Code, where _this is the reference to object, should return Pos3d (e.g. [1000,1000,10] or [visiblePosition _this select 0, visiblePosition _this select 1, visiblePosition _this select 2] )`
+<br />`3: CODE or STRING	- (optional) Visibility condition code, should return BOOL (true/false).`
+<br />`4: CODE or STRING	- (optional) Expression of changing size depending on distance, should return SCALAR (number). _this is the reference to object. To disable size change set "1" or {1}`
+<br />`OUTPUT: ID of Draw3d (SCALAR)`
+<br /><br />Add draw3d action on each frame for selected item and with given parameters.
+<br />`EXAMPLES:`
+<br /> 
+
+    _id = [gl1,["Gunner"]] call dzn_fnc_addDraw3d;
+    _id = [gl1,[{primaryWeapon _this}], "TOP",{alive _this}] call dzn_fnc_addDraw3d;
+    _id = [gl1, ["Gunner", 1, "PuristaLight"]], {[visiblePosition _this select 0, visiblePosition _this select 1, 5]}] call dzn_fnc_addDraw3d;
+
+
