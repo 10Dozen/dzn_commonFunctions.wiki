@@ -1,4 +1,3 @@
-##### Area Functions
 * [dzn_fnc_assignInBuilding](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_assigninbuilding)
 * [dzn_fnc_convertTriggerToLocation](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_converttriggertolocation)
 * [dzn_fnc_createPathFromKeypoints](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_createpathfromkeypoints)
@@ -14,9 +13,7 @@
 
 ***
 
-#### Area Functions
-
-##### dzn_fnc_assignInBuilding
+#### dzn_fnc_assignInBuilding
 `[@Unit, @List of Buildings, (@Positive Filter), (@Filter to exclued), (@Create WP?)] spawn dzn_fnc_assignInBuilding;`
 <br /><br />`INPUT:`
 <br />`0: UNIT			- Unit which will get position in building`
@@ -29,7 +26,9 @@
 If @Create WP passed and true - waypoint will be created for unit to hold.
 If no building with inner positons were found - don't move unit to any building (if no building near - do nothing).
 
-##### dzn_fnc_convertTriggerToLocation
+***
+
+#### dzn_fnc_convertTriggerToLocation
 `@Location = [@Trigger, @Delete trigger?] call dzn_fnc_convertTriggerToLocation`
 <br /><br />`INPUT:`
 <br />`0 (Trigger)		- reference trigger`
@@ -37,7 +36,9 @@ If no building with inner positons were found - don't move unit to any building 
 <br />`OUTPUT: Location`
 <br /><br />Convert given trigger to location of same size/shape.
 
-##### dzn_fnc_createPathFromKeypoints
+***
+
+#### dzn_fnc_createPathFromKeypoints
 `[@Group, @Array of keypoints, (@Number of points)] call dzn_fnc_createPathFromKeypoints`
 <br /><br />`INPUT:`
 <br />`0: GROUP		- Group which will get waypoints`
@@ -46,7 +47,9 @@ If no building with inner positons were found - don't move unit to any building 
 <br />`OUTPUT: NULL`
 <br /><br />Creates waypoints throu 3 to 6 randomly chosen keypoints. Last will cycle.
 
-##### dzn_fnc_createPathFromRandom
+***
+
+#### dzn_fnc_createPathFromRandom
 `[@Group, @Array of locations, (@Number of points)] spawn dzn_fnc_createPathFromRandom`
 <br /><br />`INPUT:`
 <br />`0: GROUP		- Group which will get waypoints`
@@ -55,14 +58,18 @@ If no building with inner positons were found - don't move unit to any building 
 <br />`OUTPUT: NULL`
 <br /><br />Creates waypoints throu 3 to 6 randomly chosen points inside area. Last will cycle.
 
-##### dzn_fnc_getHousePositions
+***
+
+#### dzn_fnc_getHousePositions
 `@List of PositionIDs = @Building call dzn_fnc_getHousePositions`
 <br /><br />`INPUT:`
 <br />`0: OBJECT	- House to be checked`
 <br />`OUTPUT: ARRAY (list of position ids)`
 <br /><br />Return number of building positions
 
-##### dzn_fnc_getHousesNear
+***
+
+#### dzn_fnc_getHousesNear
 `@List of buildings = [@Pos, @Distance, (@List of allowed houses), (@List of not allowed houses)] call dzn_fnc_getHousesNear`
 <br /><br />`INPUT:`
 <br />`0: POS3D			- Position to search around`
@@ -72,21 +79,46 @@ If no building with inner positons were found - don't move unit to any building 
 <br />`OUTPUT: ARRAY (list of houses)`
 <br /><br />Return list of structures with 'buildingPos'es	
 
-##### dzn_fnc_getRandomPointInZone
+***
+
+#### dzn_fnc_getRandomPoint
+`@Pos3d = [@Pos3d, @Radius, @(optionalHeight] call dzn_fnc_getRandomPoint`
+`@Pos3d = [@Trigger/Location, @Height] call dzn_fnc_getRandomPoint`
+`@Pos3d = [ @List of Triggers, @Height] call dzn_fnc_getRandomPoint`
+<br /><br />`INPUT:`
+<br />`0: ARRAY or TRIGGER or LOCATION	- Pos3d array or List of Triggers/Locations or single Trigger/Location.`
+<br />`1: NUMBER	- Radius and/or Maximum height`
+<br />`OUTPUT: ARRAY (Pos3d)`
+<br /><br />Return randomly selected Pos3d(ATL) if @Height is passed (if @Height is not passes - zero height is returned).
+<br />`EXAMPLES:`
+<br />    
+
+    _pos1 = [Trg1, 50] call dzn_fnc_getRandomPoint;
+    _pos2 = [[Trg2,Trg3,Trg4], 10] call dzn_fnc_getRandomPoint;
+    _pos3 = [[1000,1000,0], 150, 150] call dzn_fnc_getRandomPoint;
+    _posOnSurface = [Trg1] call dzn_fnc_getRandomPoint;
+
+***
+
+#### dzn_fnc_getRandomPointInZone
 `@Pos = @Array of locations call dzn_fnc_getRandomPointInZone`
 <br /><br />`INPUT:`
 <br />`0: ARRAY	- locations to find`
 <br />`OUTPUT:	ARRAY Pos3d`
 <br /><br />Return random position inside given location or locations
 
-##### dzn_fnc_getZonePosition
+***
+
+#### dzn_fnc_getZonePosition
 `@Array of Zone positioning = (@Array of locations) call dzn_fnc_getZonePosition`
 <br /><br />`INPUT:`
 <br />`0 (ARRAY)- array of locations`
 <br />`OUTPUT:ARRAY (Pos3d, xMin, yMin, xMax, yMax)`
 <br /><br />Return central position of locations and max and min of x and y
 
-##### dzn_fnc_isInLocation
+***
+
+#### dzn_fnc_isInLocation
 `@In location? = [@Pos, @Array of locations] call dzn_fnc_isInLocation`
 <br /><br />`INPUT:`
 <br />`0: POS3d	- Position to check`
@@ -94,14 +126,18 @@ If no building with inner positons were found - don't move unit to any building 
 <br />`OUTPUT:	BOOLEAN`
 <br /><br />Return is position is in any of given location
 
-##### dzn_fnc_isInWater
+***
+
+#### dzn_fnc_isInWater
 `@In water? = @Pos call dzn_fnc_isInWater`
 <br /><br />`INPUT:`
 <br />`0: OBJECT	- Position to check`
 <br />`OUTPUT: BOOLEAN`
 <br /><br />Return TRUE if position is not on surface above sea level
 
-##### dzn_fnc_ccUnits
+***
+
+#### dzn_fnc_ccUnits
 `@Result = [@Area, @Side, @CustomCondition, @OperatorAndValue] call dzn_fnc_ccUnits`
 <br /><br />`INPUT:`
 <br />`0: TRIGGER or List of TRIGGERS or []	- Area to search (1 or several triggers). If [] - all map units will be checked `
@@ -111,7 +147,9 @@ If no building with inner positons were found - don't move unit to any building 
 <br />`OUTPUT: BOOLEAN or ARRAY`
 <br /><br />Count all units in given area (or from all map if list of triggers not passed) and compare with given value with operator. OR return list of the units which match conditions
 
-##### dzn_fnc_ccPlayers
+***
+
+#### dzn_fnc_ccPlayers
 `@Result = [@Area, @CustomCondition, @OperatorAndValue] call dzn_fnc_ccPlayers`
 <br /><br />`INPUT:`
 <br />`0: TRIGGER or List of TRIGGERS or []	- area to search (1 or several triggers). If [] - all map units will be checked`
