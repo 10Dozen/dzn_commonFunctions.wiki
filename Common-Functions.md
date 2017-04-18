@@ -198,6 +198,19 @@
 ***
 
 #### dzn_fnc_stringify
+`@Result = [@Data, @StrongTypes] call dzn_fnc_stringify`
+<br /><br />`INPUT:`
+<br />`0: ANY	- Data to be stringified`
+<br />`1: ARRAY	- list of data types that should be stringified strongly (if not listed - weak stringification will be applied)`
+<br />`OUTPUT: STRING (stringified data)`
+<br /><br />Converts input data to string. E.g. data -> weak -> strong:
+<br />    
+
+    DATA            WEAK           STRONG 
+    "string"        "string"       """string"""
+    { code }        "{ code }"     "code"
+    [A,r,r,a,y]     "[A,r,r,a,y]"  "A,r,r,a,y"
+    5               "5"            "5"
 
 
 
