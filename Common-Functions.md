@@ -1,18 +1,24 @@
 ##### Common Functions
 * [dzn_fnc_addAction](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_addaction)
-* [dzn_fnc_getValueByKey](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_getvaluebykey)
-* [dzn_fnc_setValueByKey](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_setvaluebykey)
-* [dzn_fnc_setVars](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_setvars)
 * [dzn_fnc_assignInVehicle](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_assigninvehicle)
-* [dzn_fnc_getMissionParametes](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_getmissionparametes)
-* [dzn_fnc_getPosOnGivenDir](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_getposongivendir)
-* [dzn_fnc_isCombatCrewAlive](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_iscombatcrewalive)
-* [dzn_fnc_getComposition](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_getcomposition)
-* [dzn_fnc_setComposition](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_setcomposition)
 * [dzn_fnc_createVehicle](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_createvehicle)
 * [dzn_fnc_createVehicleCrew](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_createvehiclecrew)
+* [dzn_fnc_getComposition](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_getcomposition)
+* [dzn_fnc_getMissionParametes](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_getmissionparametes)
+* [dzn_fnc_getPosOnGivenDir](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_getposongivendir)
+* [dzn_fnc_getValueByKey](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_getvaluebykey)
+* [dzn_fnc_inString]
+* [dzn_fnc_isCombatCrewAlive](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_iscombatcrewalive)
 * [dzn_fnc_playAnimLoop](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_playanimloop)
 * [dzn_fnc_selectAndRemove](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_selectandremove)
+* [dzn_fnc_setComposition](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_setcomposition)
+* [dzn_fnc_setValueByKey](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_setvaluebykey)
+* [dzn_fnc_setVars](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_setvars)
+* [dzn_fnc_setVelocityDirAndUp]
+* [dzn_fnc_stringify]
+
+
+
 
 ***
 
@@ -30,38 +36,6 @@
 
 ***
 
-#### dzn_fnc_getValueByKey
-`@Value = [@Array, @Key] call dzn_fnc_getValueByKey`
-<br /><br />`INPUT:`
-<br />`0 (ARRAY)	- key-value array to search`
-<br />`1 (STRING)	- key string to found`
-<br />`OUTPUT: Value related to key (STRING, NUMBER or ARRAY)`
-<br /><br />Return value by key from key-value array (e.g. ["Gunner", ["John", 25]] - return ["John", 25] by key "Gunner")
-
-***
-
-#### dzn_fnc_setValueByKey
-`[@Array, @Key, @NewValue] call dzn_fnc_setValueByKey`
-<br /><br />`INPUT:`
-<br />`0 (ARRAY)- key-value array to update`
-<br />`1 (STRING)- key string to update`
-<br />`2 (STRING, NUMBER or ARRAY) - new value to be set`
-<br />`OUTPUT: None`
-<br /><br />Update key-value array with given value for given key.
-
-***
-
-#### dzn_fnc_setVars
-`[ @Object, [ [@Varname, @Value, @Global], ... ], @Override ] call dzn_fnc_setVars dzn_fnc_setVars`
-<br /><br />`INPUT:`
-<br />`0: OBJECT	- Object to apply variables`
-<br />`1: ARRAY	- array of variables to apply in format [[@Varname(STRING), @Value(ANY), @Global(BOOL)]], e.g. [["name", "John Doe", false]]`
-<br />`2: BOOL	- (optional) force override variable. True if not passed - overrides existing variable, false - do not override.`
-<br />`OUTPUT: NULL`
-<br /><br />Apply a list of variables to given object. If @Override = false - doesn't update existing variables.
-
-***
-
 #### dzn_fnc_assignInVehicle
 `[@Unit, @Vehicle, @Role] call dzn_fnc_assignInVehicle`
 <br /><br />`INPUT:`
@@ -70,71 +44,6 @@
 <br />`2: STRING- role in vehicle: "driver", "gunner", "commander", "cargo", "turret1"`
 <br />`OUTPUT:NULL`
 <br /><br />Assign unit in given vehicle as given role.
-
-***
-
-#### dzn_fnc_getMissionParametes
-`call dzn_fnc_getMissionParametes`
-<br /><br />`OUTPUT: None`
-<br /><br />Convert mission parameters classes to variables of the same name
-
-***
-
-#### dzn_fnc_getPosOnGivenDir
-`[getPos player, 270, 1000] call dzn_fnc_getPosOnGivenDir`
-<br /><br />`INPUT:`
-<br />`0: Pos3d 		- StartPos`
-<br />`1: Number 		- Direction from start pos`
-<br />`2: Number		- Distance from start pos`
-<br />`OUTPUT:	ARRAY Pos3d`
-<br /><br />Return position on given direction and distance from base point
-
-***
-
-#### dzn_fnc_isCombatCrewAlive
-`@IsAlive = @Vehicle call dzn_fnc_isCombatCrewAlive`
-<br /><br />`INPUT:`
-<br />`0: VEHICLE		- vehicle to check`
-<br />`OUTPUT: BOOL`
-<br /><br />Check if Gunner and Commander of vehicle are alive
-
-***
-
-#### dzn_fnc_getComposition
-`[@Pos3d OR @Object, @Radius] call dzn_fnc_getComposition`
-<br /><br />`INPUT:`
-<br />`0: Array or Oobject 	- anchor position or object`
-<br />`1: Number 		- radius in meters`
-<br />`OUTPUT:	Composition array (in format [ 
-			@Classname
-			, @DirFromBasePoint
-			, @DistanceFromBasepoint
-			, @Orientation
-			, @Height
-			, @SimalationEnabled
-			, @CodeToExecute  ( {} by default )
-			, @StickedToSurface (true by default)
-		])`
-<br /><br />Creates composition array to spawn via dzn_fnc_setComposition. Basepoint is aligned directly North (000). Array is copied to clipboard as well.
-
-***
-
-#### dzn_fnc_setComposition
-`[ @BasicPointObject OR [@Pos, @Direction], @CompositionArray] call dzn_fnc_setComposition`
-<br /><br />`INPUT:`
-<br />`0: Array or Oobject 	- anchor [Position, Direction] or object`
-<br />`1: Array 		- Composition array (in format [`
-<br />` 		0 @Classname (STRING)`
-<br />` 		1 , @DirFromBasePoint (NUMBER) - relative direction from basepoint to object`
-<br />` 		2 , @DistanceFromBasepoint (NUMBER) - relative distance from basepoint to object`
-<br />` 		3 , @Orientation (NUMBER) - direction of objects`
-<br />` 		4 , @Height (NUMBER) - height of objects above the ground level`
-<br />` 		5 , @SimalationEnabled (BOOL) - is simulation enabled for object`
-<br />` 		6 , @CodeToExecute (CODE) - code to execute, where _this will refer to object`
-<br />` 		7 , @StickedToSurface (BOOL) - if true or not given - stick object to surface normal, if false - place like flat`
-<br />`	]`
-<br />`OUTPUT:	Array (list of spawned Objects)`
-<br /><br />Spawn Composition array objects at given anchor point, aligned given direction.
 
 ***
 
@@ -162,6 +71,66 @@
 
 ***
 
+#### dzn_fnc_getComposition
+`[@Pos3d OR @Object, @Radius] call dzn_fnc_getComposition`
+<br /><br />`INPUT:`
+<br />`0: Array or Oobject 	- anchor position or object`
+<br />`1: Number 		- radius in meters`
+<br />`OUTPUT:	Composition array (in format [ 
+			@Classname
+			, @DirFromBasePoint
+			, @DistanceFromBasepoint
+			, @Orientation
+			, @Height
+			, @SimalationEnabled
+			, @CodeToExecute  ( {} by default )
+			, @StickedToSurface (true by default)
+		])`
+<br /><br />Creates composition array to spawn via dzn_fnc_setComposition. Basepoint is aligned directly North (000). Array is copied to clipboard as well.
+
+***
+
+#### dzn_fnc_getMissionParametes
+`call dzn_fnc_getMissionParametes`
+<br /><br />`OUTPUT: None`
+<br /><br />Convert mission parameters classes to variables of the same name
+
+***
+
+#### dzn_fnc_getPosOnGivenDir
+`[getPos player, 270, 1000] call dzn_fnc_getPosOnGivenDir`
+<br /><br />`INPUT:`
+<br />`0: Pos3d 		- StartPos`
+<br />`1: Number 		- Direction from start pos`
+<br />`2: Number		- Distance from start pos`
+<br />`OUTPUT:	ARRAY Pos3d`
+<br /><br />Return position on given direction and distance from base point
+
+***
+
+#### dzn_fnc_getValueByKey
+`@Value = [@Array, @Key] call dzn_fnc_getValueByKey`
+<br /><br />`INPUT:`
+<br />`0 (ARRAY)	- key-value array to search`
+<br />`1 (STRING)	- key string to found`
+<br />`OUTPUT: Value related to key (STRING, NUMBER or ARRAY)`
+<br /><br />Return value by key from key-value array (e.g. ["Gunner", ["John", 25]] - return ["John", 25] by key "Gunner")
+
+***
+
+#### dzn_fnc_inString
+
+***
+
+#### dzn_fnc_isCombatCrewAlive
+`@IsAlive = @Vehicle call dzn_fnc_isCombatCrewAlive`
+<br /><br />`INPUT:`
+<br />`0: VEHICLE		- vehicle to check`
+<br />`OUTPUT: BOOL`
+<br /><br />Check if Gunner and Commander of vehicle are alive
+
+***
+
 #### dzn_fnc_playAnimLoop
 `[@Unit, @Animation, @Condition, @IsGlobal] call dzn_fnc_playAnimLoop`
 <br /><br />`INPUT:`
@@ -180,3 +149,92 @@
 <br />`0: ARRAY	- Array`
 <br />`OUTPUT: ANY (array element)`
 <br /><br />Select random element, remove it from array and return selected element
+
+***
+
+#### dzn_fnc_setComposition
+`[ @BasicPointObject OR [@Pos, @Direction], @CompositionArray] call dzn_fnc_setComposition`
+<br /><br />`INPUT:`
+<br />`0: Array or Oobject 	- anchor [Position, Direction] or object`
+<br />`1: Array 		- Composition array (in format [`
+<br />` 		0 @Classname (STRING)`
+<br />` 		1 , @DirFromBasePoint (NUMBER) - relative direction from basepoint to object`
+<br />` 		2 , @DistanceFromBasepoint (NUMBER) - relative distance from basepoint to object`
+<br />` 		3 , @Orientation (NUMBER) - direction of objects`
+<br />` 		4 , @Height (NUMBER) - height of objects above the ground level`
+<br />` 		5 , @SimalationEnabled (BOOL) - is simulation enabled for object`
+<br />` 		6 , @CodeToExecute (CODE) - code to execute, where _this will refer to object`
+<br />` 		7 , @StickedToSurface (BOOL) - if true or not given - stick object to surface normal, if false - place like flat`
+<br />`	]`
+<br />`OUTPUT:	Array (list of spawned Objects)`
+<br /><br />Spawn Composition array objects at given anchor point, aligned given direction.
+
+***
+
+#### dzn_fnc_setValueByKey
+`[@Array, @Key, @NewValue] call dzn_fnc_setValueByKey`
+<br /><br />`INPUT:`
+<br />`0 (ARRAY)- key-value array to update`
+<br />`1 (STRING)- key string to update`
+<br />`2 (STRING, NUMBER or ARRAY) - new value to be set`
+<br />`OUTPUT: None`
+<br /><br />Update key-value array with given value for given key.
+
+***
+
+#### dzn_fnc_setVars
+`[ @Object, [ [@Varname, @Value, @Global], ... ], @Override ] call dzn_fnc_setVars dzn_fnc_setVars`
+<br /><br />`INPUT:`
+<br />`0: OBJECT	- Object to apply variables`
+<br />`1: ARRAY	- array of variables to apply in format [[@Varname(STRING), @Value(ANY), @Global(BOOL)]], e.g. [["name", "John Doe", false]]`
+<br />`2: BOOL	- (optional) force override variable. True if not passed - overrides existing variable, false - do not override.`
+<br />`OUTPUT: NULL`
+<br /><br />Apply a list of variables to given object. If @Override = false - doesn't update existing variables.
+
+***
+
+#### dzn_fnc_setVelocityDirAndUp
+
+***
+
+#### dzn_fnc_stringify
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
