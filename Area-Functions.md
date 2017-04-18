@@ -4,6 +4,7 @@
 * [dzn_fnc_createPathFromRandom](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_createpathfromrandom)
 * [dzn_fnc_getHousePositions](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_gethousepositions)
 * [dzn_fnc_getHousesNear](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_gethousesnear)
+* [dzn_fnc_getRandomPoint](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_getrandompoint)
 * [dzn_fnc_getRandomPointInZone](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_getrandompointinzone)
 * [dzn_fnc_getZonePosition](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_getzoneposition)
 * [dzn_fnc_isInLocation](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_isinlocation)
