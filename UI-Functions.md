@@ -28,6 +28,7 @@ Show message of text or StructuredText as given template or at X,Y GUI position.
     ["Hello Kitty", "TOP", [0,0,.2,.8], 5] call dzn_fnc_ShowMessage;
     ["Hello Kitty", "MIDDLE", [0,0,.2,.8], "A > 0"] call dzn_fnc_ShowMessage;
 
+***
 
 #### dzn_fnc_ShowProgressBar
 `[@StartStep, @EndStep, @InterstepsDelay, @PositionTemplate, @ExecuteOnFinish, @Argument] spawn dzn_fnc_ShowProgressBar`
@@ -45,6 +46,7 @@ Show message of text or StructuredText as given template or at X,Y GUI position.
 
     [0,10,2.5,"BOTTOM", { hint format ["Completed with %1!", _this]; }, "Argument - Hello!"] spawn dzn_fnc_ShowProgressBar
 
+***
 
 #### dzn_fnc_ShowBasicDialog
 `@DialogResult = [[@Text, @BG_Color], [@Button1Text, @Button1_BG_Color, @Button1TextColor], [@Button2Text, @Button2_BG_Color, @Button2TextColor]] call dzn_fnc_ShowBasicDialog;`
@@ -60,6 +62,9 @@ Show message of text or StructuredText as given template or at X,Y GUI position.
     [] spawn {Result = [["Do you agree?"], ["Yes"], ["No"]] call dzn_fnc_ShowBasicDialog;};
     [] spawn {Result = [["Do you agree?", [.2,.1,.1,.5]], ["Yes"], ["No"]] call dzn_fnc_ShowBasicDialog;};
     [] spawn {Result = [["<t color='#AAAAAA' align='left'>Do you agree?</t>", [.2,.1,.1,.5]], ["Yes", [.0,.4,.1,.5]], ["No",[.4,.0,.0,.5]]] call dzn_fnc_ShowBasicDialog;};
+
+
+***
 
 #### dzn_fnc_ShowAdvDialog
 `[@Item1, @Item2, ... , @ItemN] call  dzn_fnc_ShowAdvDialog`
@@ -115,6 +120,7 @@ Values are listed in order they where added (e.g. from line 0 to 5) and can be r
 	] call dzn_fnc_ShowAdvDialog
 
 
+***
 
 #### dzn_fnc_ShowChooseDialog
 `@DialogResult = [@DialogLabel, @ListOfInputs] call dzn_fnc_ShowChooseDialog`
@@ -138,6 +144,7 @@ Show dialog with Dropdowns and/or Text inputs.
 
 
 
+***
 
 #### dzn_fnc_CountTextLines
 `@Number = [@Text, @LineWidth] call dzn_fnc_countTextLines`
@@ -148,6 +155,7 @@ Show dialog with Dropdowns and/or Text inputs.
 
 Calculate how many lines of given width (in chars) contains in the given text.
 
+***
 
 #### dzn_fnc_addDraw3d
 `@ID = [@Object , [@Text, @(optional)ColorRGBA, @(optional)Size, @(optional)Font, @(optional)Align], (optional) @PositionTemplate or @PositionExpression , (optional) @VisibilityCondition , (optional) @ChangeSizeOnDistnaceExpression ] call dzn_fnc_addDraw3d dzn_fnc_addDraw3d`
@@ -166,6 +174,8 @@ Calculate how many lines of given width (in chars) contains in the given text.
     _id = [gl1,[{primaryWeapon _this}], "TOP",{alive _this}] call dzn_fnc_addDraw3d;
     _id = [gl1, ["Gunner", 1, "PuristaLight"]], {[visiblePosition _this select 0, visiblePosition _this select 1, 5]}] call dzn_fnc_addDraw3d;
 
+
+***
 
 #### dzn_fnc_RemoveDraw3d
 `@ID or @Object or [] call dzn_fnc_RemoveDraw3d`
