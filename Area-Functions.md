@@ -1,7 +1,10 @@
 * [dzn_fnc_assignInBuilding](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_assigninbuilding)
+* [dzn_fnc_ccPlayers](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_ccplayers)
+* [dzn_fnc_ccUnits](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_ccunits)
 * [dzn_fnc_convertTriggerToLocation](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_converttriggertolocation)
 * [dzn_fnc_createPathFromKeypoints](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_createpathfromkeypoints)
 * [dzn_fnc_createPathFromRandom](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_createpathfromrandom)
+* [dzn_fnc_createPathFromRoads]()
 * [dzn_fnc_getHousePositions](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_gethousepositions)
 * [dzn_fnc_getHousesNear](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_gethousesnear)
 * [dzn_fnc_getRandomPoint](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_getrandompoint)
@@ -9,8 +12,7 @@
 * [dzn_fnc_getZonePosition](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_getzoneposition)
 * [dzn_fnc_isInLocation](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_isinlocation)
 * [dzn_fnc_isInWater](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_isinwater)
-* [dzn_fnc_ccUnits](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_ccunits)
-* [dzn_fnc_ccPlayers](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_ccplayers)
+
 
 ***
 
@@ -26,6 +28,44 @@
 <br /><br />Select random building of given list, filter it (optional) and select position in building.
 If @Create WP passed and true - waypoint will be created for unit to hold.
 If no building with inner positons were found - don't move unit to any building (if no building near - do nothing).
+
+***
+
+#### dzn_fnc_ccPlayers
+`@Result = [@Area, @CustomCondition, @OperatorAndValue] call dzn_fnc_ccPlayers`
+<br /><br />`INPUT:`
+<br />`0: TRIGGER or List of TRIGGERS or []	- area to search (1 or several triggers). If [] - all map units will be checked`
+<br />`1: STRING	- custom conditions where _x is reference to unit ("" or nil if not used)`
+<br />`2: STRING	- comparative operator and value (e.g. "> 4", "== 15")`
+<br />`OUTPUT: OUTPUT: BOOLEAN or ARRAY`
+<br /><br />Count all units in given area (or from all map if list of triggers not passed) and compare with given value via operator. OR return list of the units which match conditions
+<br />`EXAMPLES:`
+<br />    
+
+    _count = [ Trg1, "", "< 4"] call dzn_fnc_ccPlayers;
+    _count = [ [Trg1,Trg2,Trg3], "primaryWeapon _x != ''", "> 2"] call dzn_fnc_ccPlayers
+    _countAllMapPlayers = [ [], "", "< 4"] call dzn_fnc_ccPlayers;
+    _list = [ [Trg1,Trg2,Trg3] ] call dzn_fnc_ccPlayers
+
+***
+
+#### dzn_fnc_ccUnits
+`@Result = [@Area, @Side, @CustomCondition, @OperatorAndValue] call dzn_fnc_ccUnits`
+<br /><br />`INPUT:`
+<br />`0: TRIGGER or List of TRIGGERS or []	- Area to search (1 or several triggers). If [] - all map units will be checked `
+<br />`1: STRING	- side of units ("west","east","resistance")`
+<br />`2: STRING	- custom conditions where _x is reference to unit ("" or nil if not used) undefined`
+<br />`3: STRING	- comparative operator and value (e.g. "> 4", "== 15")`
+<br />`OUTPUT: BOOLEAN or ARRAY`
+<br /><br />Count all units in given area (or from all map if list of triggers not passed) and compare with given value with operator. OR return list of the units which match conditions
+<br />`EXAMPLES:`
+<br />    
+
+    _count = [ Trg1, "west", "", "< 4"] call dzn_fnc_ccUnits;
+    _count = [ [Trg1,Trg2,Trg3], "resistance", "primaryWeapon _x != ''", "> 2"] call dzn_fnc_ccUnits
+    _countAllMapUnits = [ [], "west", "", "< 4"] call dzn_fnc_ccUnits;
+    _list = [ [Trg1,Trg2,Trg3], "east"] call dzn_fnc_ccUnits
+
 
 ***
 
@@ -59,6 +99,17 @@ If no building with inner positons were found - don't move unit to any building 
 <br />`OUTPUT: NULL`
 <br /><br />Creates waypoints throu 3 to 6 randomly chosen points inside area. Last will cycle.
 
+***
+
+#### dzn_fnc_createPathFromRoads
+`[@Group, @Roads, (@Number of points), @Cycle?] call  dzn_fnc_createPathFromRoads`
+<br /><br />`INPUT:`
+<br />`0: GROUP	- Group which will get waypoints`
+<br />`1: ARRAY	- Road objects`
+<br />`2: NUMBER	- (Optional) Number of how many waypoits should be created from keypoints`
+<br />`3: BOOL	- (Optional) Need to cycle path`
+<br />`OUTPUT: NULL`
+<br /><br />Creates waypoints throu 3 to 6 randomly chosen keypoints. Last will cycle.
 ***
 
 #### dzn_fnc_getHousePositions
@@ -136,39 +187,3 @@ If no building with inner positons were found - don't move unit to any building 
 <br />`OUTPUT: BOOLEAN`
 <br /><br />Return TRUE if position is not on surface above sea level
 
-***
-
-#### dzn_fnc_ccUnits
-`@Result = [@Area, @Side, @CustomCondition, @OperatorAndValue] call dzn_fnc_ccUnits`
-<br /><br />`INPUT:`
-<br />`0: TRIGGER or List of TRIGGERS or []	- Area to search (1 or several triggers). If [] - all map units will be checked `
-<br />`1: STRING	- side of units ("west","east","resistance")`
-<br />`2: STRING	- custom conditions where _x is reference to unit ("" or nil if not used) undefined`
-<br />`3: STRING	- comparative operator and value (e.g. "> 4", "== 15")`
-<br />`OUTPUT: BOOLEAN or ARRAY`
-<br /><br />Count all units in given area (or from all map if list of triggers not passed) and compare with given value with operator. OR return list of the units which match conditions
-<br />`EXAMPLES:`
-<br />    
-
-    _count = [ Trg1, "west", "", "< 4"] call dzn_fnc_ccUnits;
-    _count = [ [Trg1,Trg2,Trg3], "resistance", "primaryWeapon _x != ''", "> 2"] call dzn_fnc_ccUnits
-    _countAllMapUnits = [ [], "west", "", "< 4"] call dzn_fnc_ccUnits;
-    _list = [ [Trg1,Trg2,Trg3], "east"] call dzn_fnc_ccUnits
-
-***
-
-#### dzn_fnc_ccPlayers
-`@Result = [@Area, @CustomCondition, @OperatorAndValue] call dzn_fnc_ccPlayers`
-<br /><br />`INPUT:`
-<br />`0: TRIGGER or List of TRIGGERS or []	- area to search (1 or several triggers). If [] - all map units will be checked`
-<br />`1: STRING	- custom conditions where _x is reference to unit ("" or nil if not used)`
-<br />`2: STRING	- comparative operator and value (e.g. "> 4", "== 15")`
-<br />`OUTPUT: OUTPUT: BOOLEAN or ARRAY`
-<br /><br />Count all units in given area (or from all map if list of triggers not passed) and compare with given value via operator. OR return list of the units which match conditions
-<br />`EXAMPLES:`
-<br />    
-
-    _count = [ Trg1, "", "< 4"] call dzn_fnc_ccPlayers;
-    _count = [ [Trg1,Trg2,Trg3], "primaryWeapon _x != ''", "> 2"] call dzn_fnc_ccPlayers
-    _countAllMapPlayers = [ [], "", "< 4"] call dzn_fnc_ccPlayers;
-    _list = [ [Trg1,Trg2,Trg3] ] call dzn_fnc_ccPlayers
