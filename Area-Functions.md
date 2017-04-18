@@ -4,9 +4,11 @@
 * [dzn_fnc_convertTriggerToLocation](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_converttriggertolocation)
 * [dzn_fnc_createPathFromKeypoints](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_createpathfromkeypoints)
 * [dzn_fnc_createPathFromRandom](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_createpathfromrandom)
-* [dzn_fnc_createPathFromRoads]()
+* [dzn_fnc_createPathFromRoads](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_createpathfromroads)
 * [dzn_fnc_getHousePositions](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_gethousepositions)
 * [dzn_fnc_getHousesNear](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_gethousesnear)
+* [dzn_fnc_getLocationBuildings](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_getlocationbuildings)
+* [dzn_fnc_getLocationRoads](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_getlocationroads)
 * [dzn_fnc_getRandomPoint](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_getrandompoint)
 * [dzn_fnc_getRandomPointInZone](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_getrandompointinzone)
 * [dzn_fnc_getZonePosition](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_getzoneposition)
@@ -129,7 +131,27 @@ If no building with inner positons were found - don't move unit to any building 
 <br />`2: ARRAY	(Optional)	- List of classnames to search (if nil - "House" will be checked)`
 <br />`3: ARRAY	(Optional)	- List of classnames to exclude `
 <br />`OUTPUT: ARRAY (list of houses)`
-<br /><br />Return list of structures with 'buildingPos'es	
+<br /><br />Return list of structures with 'buildingPos'es
+
+***
+	
+#### dzn_fnc_getLocationBuildings
+`@ZoneBuildings = [@ArrayOfLocations/Triggers, @PositiveFilter, @NegativeFilter] call dzn_fnc_getLocationBuildings`
+<br /><br />`INPUT:`
+<br />`0: ARRAY	- List of locations/triggers where to find houses`
+<br />`1: ARRAY	- (optional) Positive filter (to return only items from the list)`
+<br />`2: ARRAY	- (optional) Negative filter (to return items EXCEPT buildings from the list)`
+<br />`OUTPUT: ARRAY (List of buildings)`
+<br /><br />Return a list of buildings placed inside given locations
+
+***
+
+#### dzn_fnc_getLocationRoads
+`@ZoneRoads = @ArrayOfLocations call dzn_fnc_getLocationRoads`
+<br /><br />`INPUT:`
+<br />`0: ARRAY	- List of locations/triggers to search in`
+<br />`OUTPUT: ARRAY (List of road segments)`
+<br /><br />Return a list of roads placed inside given locations
 
 ***
 
