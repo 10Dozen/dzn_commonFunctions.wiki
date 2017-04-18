@@ -12,11 +12,11 @@
 * [dzn_fnc_getRandomPoint](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_getrandompoint)
 * [dzn_fnc_getRandomPointInZone](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_getrandompointinzone)
 * [dzn_fnc_getZonePosition](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_getzoneposition)
-* [dzn_fnc_isInArea2d]
+* [dzn_fnc_isInArea2d](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_isinarea2d)
 * [dzn_fnc_isInLocation](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_isinlocation)
 * [dzn_fnc_isInWater](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_isinwater)
-* [dzn_fnc_isPlayerInArea]
-* [dzn_fnc_isPlayerNear]
+* [dzn_fnc_isPlayerInArea](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_isplayerinarea)
+* [dzn_fnc_isPlayerNear](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_isplayernear)
 
 ***
 
@@ -232,3 +232,13 @@ If no building with inner positons were found - don't move unit to any building 
 <br />`OUTPUT: BOOLEAN (true - if there are players near) or OBJECT (player)`
 <br /><br />Return True if any player is in given area (location or trigger)
 
+***
+
+#### dzn_fnc_isPlayerNear
+`@Boolean = [@Obejct/@Pos3d, (@Distance), (@Mode)] call dzn_fnc_isPlayerNear`
+<br /><br />`INPUT:`
+<br />`0: OBJECT or ARRAY	- position to check, object or pos3d`
+<br />`1: NUMBER	- (optional) distance from position to check, 1000 by default`
+<br />`2: STRING	- (optional) mode ("bool" or "player")`
+<br />`OUTPUT: BOOLEAN (true - if there are players near) or OBJECT (player) `
+<br /><br />Return True if any player is in given distance of given position or object
