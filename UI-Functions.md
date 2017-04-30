@@ -74,8 +74,8 @@ Show message of text or StructuredText as given template or at X,Y GUI position.
 <br />    
 
     [ 0@LineNo, 1@Type("HEADER"), 2@Title, 3@(optional)TextStyling, 4@(optional)TileStyling ]
-    [ 0@LineNo, 1@Type("LABEL"), 2@Title, 3(optional)@TextStyling, 4(optional)@TileStyling ]
-    [ 0@LineNo, 1@Type("BUTTON"), 2@Title, 3@Code, 4@(optional)TextStyling, 5@(optional)TileStyling, 6@(optional)ActiveTileStyling ]
+    [ 0@LineNo, 1@Type("LABEL"), 2@Title, 3(optional)@TextStyling ]
+    [ 0@LineNo, 1@Type("BUTTON"), 2@Title, 3@Code, 4@(optional)Argument, 5@(optional)TextStyling, 6@(optional)TileStyling ]
     [ 0@LineNo, 1@Type("DROPDOWN"), 2@ListItems, 3@(optional)ExpressionsPerItem, 4@(optional)TextStyling, 5@(optional)TileStyling ]
     [ 0@LineNo, 1@Type("LISTBOX"), 2@ListItems, 3@(optional)ExpressionsPerItem, 4@(optional)TextStyling, 5@(optional)TileStyling ]
     [ 0@LineNo, 1@Type("CHECKBOX"), 2@(optional)TextStyling, 3@(optional)TileStyling ]
@@ -93,7 +93,7 @@ Show message of text or StructuredText as given template or at X,Y GUI position.
     ExpressionsPerItem (ARRAY)	- array of code for each item in list for DROPDOWN or LISTBOX
     TextStyling (ARRAY)		- [@ColorRGBA, @Size, @Font] of element 
     TileStyling (ARRAY)		- @ColorRGBA of element's background
-    ActiveTileStyling (ARRAY)	- @ColorRGBA of element (INPUT) on click 
+    Argument(ANY)	- arguments available as _args in button code
     
 _this in Button Code is an array of values formatted as: 
 <br />    
