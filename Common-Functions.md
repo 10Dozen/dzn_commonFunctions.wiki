@@ -225,3 +225,14 @@
     { code }        "{ code }"     "code"
     [A,r,r,a,y]     "[A,r,r,a,y]"  "A,r,r,a,y"
     5               "5"            "5"
+
+##### dzn_fnc_runLoop
+`[@Args, @Code, @Delay, @ExitCondition, @IsCall?] spawn dzn_fnc_runLoop`
+<br /><br />`INPUT:`
+<br />`0: ANY	- Arguments passed to code as _this`
+<br />`1: CODE	- Code to execute`
+<br />`2: NUMBER	- (optional) Delay in seconds between loop iteration. Default: 15.`
+<br />`3: CODE	- (optional) Condition code that return BOOLEAN; on True - exits loop. Arguments passed to code as _this.`
+<br />`4: BOOLEAN	- (optional) Should code be called (true) or spawned (false)`
+<br />`OUTPUT: NONE`
+<br /><br />Runs code in loop with given timeout. If condition is met -- exits loop.
