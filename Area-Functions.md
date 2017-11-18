@@ -17,6 +17,7 @@
 * [dzn_fnc_isInWater](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_isinwater)
 * [dzn_fnc_isPlayerInArea](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_isplayerinarea)
 * [dzn_fnc_isPlayerNear](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_isplayernear)
+* [dzn_fnc_selectRandomAsset](https://github.com/10Dozen/dzn_commonFunctions/wiki/Area-Functions#dzn_fnc_selectrandomasset)
 
 ***
 
@@ -242,3 +243,13 @@ If no building with inner positons were found - don't move unit to any building 
 <br />`2: STRING	- (optional) mode ("bool" or "player")`
 <br />`OUTPUT: BOOLEAN (true - if there are players near) or OBJECT (player) `
 <br /><br />Return True if any player is in given distance of given position or object
+
+***
+
+#### dzn_fnc_selectRandomAsset
+`@Asset = [@Logic, @Type] call dzn_fnc_selectRandomAsset`
+<br /><br />`INPUT:`
+<br />`0: GAME LOGIC or ARRAY	- Game logic synced with 'asset game logics'/triggers or Array of 'asset game logics'/triggers`
+<br />`1: STRING	- Type of removing unselected assets: "None"(default) - do not remove; "All" - remove both objects and markers (for trigger-based assets); "Objects" - remove only objects; "Markers" - remove obly markers (for trigger-based assets);`
+<br />`OUTPUT: @OBJECT (Asset)`
+<br /><br />Selects single asset (bunch of objects synced with single GameLogic or placed inside trigger) from list of synced assets (assets synced to core item or from array), then removes other assets if not needed.
