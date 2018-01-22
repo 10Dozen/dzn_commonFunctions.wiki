@@ -2,6 +2,8 @@
 * [dzn_fnc_SelectFiremissionCharge](https://github.com/10Dozen/dzn_commonFunctions/wiki/Support-Functions#dzn_fnc_selectfiremissioncharge)
 * [dzn_fnc_CancelFiremission](https://github.com/10Dozen/dzn_commonFunctions/wiki/Support-Functions#dzn_fnc_cancelfiremission)
 * [dzn_fnc_SpawnShell](https://github.com/10Dozen/dzn_commonFunctions/wiki/Support-Functions#dzn_fnc_spawnshell)
+* [dzn_fnc_setShellFlareEffectGlobal](https://github.com/10Dozen/dzn_commonFunctions/wiki/Support-Functions#dzn_fnc_setshellflareeffectglobal)
+* [dzn_fnc_setShellFlareEffect](https://github.com/10Dozen/dzn_commonFunctions/wiki/Support-Functions#dzn_fnc_setshellflareeffect)
 
 ***
 #### dzn_fnc_ArtilleryFiremission
@@ -70,3 +72,25 @@
 <br />`5: NUMBER	- (optional) Shell initial vertical velocity. Does not affect illumination rounds. Default: -100`
 <br />`OUTPUT: `
 <br /><br />Spawn artillery shell of given type over the position in given heigth with given vertical speed.
+
+***
+
+#### dzn_fnc_setShellFlareEffectGlobal
+`[@Shell, @FlareSettings, @IsMortar] call dzn_fnc_setShellFlareEffectGlobal`
+<br /><br />`INPUT:`
+<br />`0: OBJECT	- Shell object`
+<br />`1: ARRAY of settings	- (optional) List of flare settings (numbers) in format [@Radius, @Intensity, @IntensityDeviation]. Default: [400,25,10]`
+<br />`2: BOOLEAN	- (optional) Is a mortar-caliber shell or howitzer (affects illumination star size). Default: true`
+<br />`OUTPUT: NONE`
+<br /><br />Executes Flare effect script for given shell on all clients.
+
+***
+
+#### dzn_fnc_setShellFlareEffect
+`[@Shell, @FlareSettings, @IsMortar] call dzn_fnc_setShellFlareEffecGlobal`
+<br /><br />`INPUT:`
+<br />`0: OBJECT	- Shell object`
+<br />`1: ARRAY of settings	- (optional) List of flare settings (numbers) in format [@Radius, @Intensity, @IntensityDeviation]. Default: [400,25,10]`
+<br />`2: BOOLEAN	- (optional) Is a mortar-caliber shell or howitzer (affects illumination star size). Default: true`
+<br />`OUTPUT: NONE`
+<br /><br />Attach lightsource and flare star to object for given shell locally on client.
