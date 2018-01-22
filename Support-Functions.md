@@ -1,6 +1,7 @@
 * [dzn_fnc_ArtilleryFiremission](https://github.com/10Dozen/dzn_commonFunctions/wiki/Support-Functions#dzn_fnc_artilleryfiremission)
 * [dzn_fnc_SelectFiremissionCharge](https://github.com/10Dozen/dzn_commonFunctions/wiki/Support-Functions#dzn_fnc_selectfiremissioncharge)
 * [dzn_fnc_CancelFiremission](https://github.com/10Dozen/dzn_commonFunctions/wiki/Support-Functions#dzn_fnc_cancelfiremission)
+* [dzn_fnc_SpawnShell](https://github.com/10Dozen/dzn_commonFunctions/wiki/Support-Functions#dzn_fnc_spawnshell)
 
 ***
 #### dzn_fnc_ArtilleryFiremission
@@ -55,3 +56,17 @@
 
     Art1 call dzn_fnc_CancelFiremission;
     [Mortar4, Mortar5, Mortar6] call dzn_fnc_CancelFiremission;
+
+***
+
+##### dzn_fnc_spawnShell
+`@ShellObj = [@Pos2d/3d, (opt)@ShellType, (opt)@Dispersion, (opt)@IsMortar, (opt)@Height, (opt)@Velocity] call dzn_fnc_spawnShell`
+<br /><br />`INPUT:`
+<br />`0: POS2D/3D	- Position to spawn`
+<br />`1: STRING	- (optional) Classname of the artillery round. E.g. "Sh_82mm_AMOS" (default) ,"Smoke_82mm_AMOS_White","Flare_82mm_AMOS_White"`
+<br />`2: NUMBER	- (optional) Randomized radius. Default: 10`
+<br />`3: BOOLEAN	- (optional) Is a mortar-caliber shell or howitzer (affects illumination round size). Default: true`
+<br />`4: NUMBER	- (optional) Spawn altitude in meters. Default: 500`
+<br />`5: NUMBER	- (optional) Shell initial vertical velocity. Does not affect illumination rounds. Default: -100`
+<br />`OUTPUT: `
+<br /><br />Spawn artillery shell of given type over the position in given heigth with given vertical speed.
