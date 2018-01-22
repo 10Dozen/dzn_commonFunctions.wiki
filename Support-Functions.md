@@ -59,7 +59,7 @@
 
 ***
 
-##### dzn_fnc_spawnShell
+#### dzn_fnc_spawnShell
 `@ShellObj = [@Pos2d/3d, (opt)@ShellType, (opt)@Dispersion, (opt)@IsMortar, (opt)@Height, (opt)@Velocity] call dzn_fnc_spawnShell`
 <br /><br />`INPUT:`
 <br />`0: POS2D/3D	- Position to spawn`
