@@ -4,6 +4,7 @@
 * [dzn_fnc_SpawnShell](https://github.com/10Dozen/dzn_commonFunctions/wiki/Support-Functions#dzn_fnc_spawnshell)
 * [dzn_fnc_setShellFlareEffectGlobal](https://github.com/10Dozen/dzn_commonFunctions/wiki/Support-Functions#dzn_fnc_setshellflareeffectglobal)
 * [dzn_fnc_setShellFlareEffect](https://github.com/10Dozen/dzn_commonFunctions/wiki/Support-Functions#dzn_fnc_setshellflareeffect)
+* [dzn_fnc_StartVirtualFiremission](https://github.com/10Dozen/dzn_commonFunctions/wiki/Support-Functions#dzn_fnc_startvirtualfiremission)
 
 ***
 #### dzn_fnc_ArtilleryFiremission
@@ -94,3 +95,19 @@
 <br />`2: BOOLEAN	- (optional) Is a mortar-caliber shell or howitzer (affects illumination star size). Default: true`
 <br />`OUTPUT: NONE`
 <br /><br />Attach lightsource and flare star to object for given shell locally on client.
+
+***
+
+#### dzn_fnc_StartVirtualFiremission
+`[@PositionSetting, @ShellClass, @Salvos, @RoundsPerSalvo, @TimeoutPerSalvo, @TimeoutPerRound, @StartCondition, @StopCondition] spawn dzn_fnc_StartVirtualFiremission`
+<br /><br />`INPUT:`
+<br />`0: TRIGGER or ARRAY	- Description of the target area. Can be TRIGGER or Array of TRIGGERS or ARRAY in format [@Pos3D, @Shape (can be "CIRCLE" or "LINE"), @Direction fron Pos3d, @Size].  Description of the target area. Can be TRIGGER or Array of TRIGGERS or ARRAY in format [@Pos3D, @Shape (can be "CIRCLE" or "LINE"), @Direction fron Pos3d, @Size]. `
+<br />`1: STRING	- Classname of the shells. E.g. "Sh_82mm_AMOS" ,"Smoke_82mm_AMOS_White","Flare_82mm_AMOS_White"`
+<br />`2: NUMBER	- Number of salvos to shoot. If negative (e.g. -5) - firemission will be looped until @StopCondition met.`
+<br />`3: NUMBER	- (optional) Number of shots in each salvo. Total number of the rounds that will be spawned is Number of salovs * Number of shots in salvo (e.g. for 5 salvos 3 shots each - total is 15 rounds). Default: 3.`
+<br />`4: NUMBER	- (optional) Timeout after each salvo. Default: 40.`
+<br />`5: NUMBER	- (optional) Timeout after each shot in salvo. It will be slightly randomized (+- 2 seconds). Default: 0.`
+<br />`6: CODE	- (optional) Condition to start the firemission. Firemission will be delayed until condition return TRUE. Default: { true }.`
+<br />`7: CODE	- (optional) Condition to cancel the firemission in progress. Default: { false }.`
+<br />`OUTPUT: NONE`
+<br /><br />Plans and provide artillery firemission in given area by spawning shells (no artillery units needed).
