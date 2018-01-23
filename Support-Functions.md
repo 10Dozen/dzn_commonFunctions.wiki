@@ -73,6 +73,14 @@
 <br />`5: NUMBER	- (optional) Shell initial vertical velocity. Does not affect illumination rounds. Default: -100`
 <br />`OUTPUT: `
 <br /><br />Spawn artillery shell of given type over the position in given heigth with given vertical speed.
+<br />`EXAMPLES:`
+<br />    
+
+    // Spawn HE shell above "Arty1" marker position
+    _shell = [ getMarkerPos "Arty1" ] call dzn_fnc_spawnShell;
+
+    // Spawn smoke shell at Pos [1200,2200,0] with random 300m radius
+    _shell = [ [1200,2200,0], "Smoke_82mm_AMOS_White", 300] call dzn_fnc_spawnShell;
 
 ***
 
@@ -84,7 +92,14 @@
 <br />`2: BOOLEAN	- (optional) Is a mortar-caliber shell or howitzer (affects illumination star size). Default: true`
 <br />`OUTPUT: NONE`
 <br /><br />Executes Flare effect script for given shell on all clients.
+<br />`EXAMPLES:`
+<br />    
 
+    // Default flare effect
+    [_shell] call dzn_fnc_setShellFlareEffectGlobal;
+
+    // High caliber flare: 800m radius, intensity 25 and 40% of intensity deviation, large flare star
+    [_shell, [800, 25, 40], false] call dzn_fnc_setShellFlareEffectGlobal;
 ***
 
 #### dzn_fnc_setShellFlareEffect
@@ -111,3 +126,14 @@
 <br />`7: CODE	- (optional) Condition to cancel the firemission in progress. Default: { false }.`
 <br />`OUTPUT: NONE`
 <br /><br />Plans and provide artillery firemission in given area by spawning shells (no artillery units needed).
+<br />`EXAMPLES:`
+<br />    
+
+    // 5 HE salvos to area of the Trg1 
+    [Trg1, "Sh_82mm_AMOS", 5] spawn dzn_fnc_StartVirtualFiremission;
+
+    // HE firemission to area of the 3 triggers, looped til player is alive, 6 shots per salvo, 
+    [[Trg1,Trg2,Trg3], "Sh_82mm_AMOS", -2, 6, 30, 0, { true }, { alive player }] spawn dzn_fnc_StartVirtualFiremission;
+
+    // Smoke firemission in shape of line from marker "Arty1" to East, 500m wide, 3 salvos 6 shots each with 60 seconds timeout between salvos
+    [[getMarkerPos "Arty1", "LINE", 90, 500], "Smoke_82mm_AMOS_White", 3, 6, 60, 0] spawn dzn_fnc_StartVirtualFiremission;
