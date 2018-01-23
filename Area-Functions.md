@@ -253,3 +253,11 @@ If no building with inner positons were found - don't move unit to any building 
 <br />`1: STRING	- Type of removing unselected assets: "None"(default) - do not remove; "All" - remove both objects and markers (for trigger-based assets); "Objects" - remove only objects; "Markers" - remove obly markers (for trigger-based assets);`
 <br />`OUTPUT: @OBJECT (Asset)`
 <br /><br />Selects single asset (bunch of objects synced with single GameLogic or placed inside trigger) from list of synced assets (assets synced to core item or from array), then removes other assets if not needed.
+<br />`EXAMPLES:`
+<br />    
+
+    // Selects synced asset and remove all other asset objects/markers. "randomAssetLogic" is a game logic synced with (triggers covering asset objects) or (game logics synced with asset objects)
+    _asset = [randomAssetLogic, "All"] call dzn_fnc_selectRandomAsset;
+
+    // Selects asset from array of triggers and remove markers from all other assets
+    _asset2 = [[Trg1, Trg2], "Markers"] call dzn_fnc_selectRandomAsset
