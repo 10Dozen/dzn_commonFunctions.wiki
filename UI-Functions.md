@@ -172,7 +172,7 @@ Calculate how many lines of given width (in chars) contains in the given text.
 
     _id = [gl1,["Gunner"]] call dzn_fnc_addDraw3d;
     _id = [gl1,[{primaryWeapon _this}], "TOP",{alive _this}] call dzn_fnc_addDraw3d;
-    _id = [gl1, ["Gunner", 1, "PuristaLight"]], {[visiblePosition _this select 0, visiblePosition _this select 1, 5]}] call dzn_fnc_addDraw3d;
+    _id = [gl1, ["Gunner", [1,0,0,1], 1, "PuristaLight"], {[visiblePosition _this select 0, visiblePosition _this select 1, 5]}] call dzn_fnc_addDraw3d;
 
 
 ***
