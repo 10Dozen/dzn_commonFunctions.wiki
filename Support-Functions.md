@@ -116,7 +116,7 @@
 #### dzn_fnc_StartVirtualFiremission
 `[@PositionSetting, @ShellClass, @Salvos, @RoundsPerSalvo, @TimeoutPerSalvo, @TimeoutPerRound, @StartCondition, @StopCondition] spawn dzn_fnc_StartVirtualFiremission`
 <br /><br />`INPUT:`
-<br />`0: TRIGGER or ARRAY	- Description of the target area. Can be TRIGGER or Array of TRIGGERS or ARRAY in format [@Pos3D, @Shape (can be "CIRCLE" or "LINE"), @Direction fron Pos3d, @Size].  Description of the target area. Can be TRIGGER or Array of TRIGGERS or ARRAY in format [@Pos3D, @Shape (can be "CIRCLE" or "LINE"), @Direction from Pos3d, @Size]. `
+<br />`0: TRIGGER or ARRAY	- Description of the target area. Can be TRIGGER or Array of TRIGGERS or ARRAY in format [@Pos3D, @Shape (can be "CIRCLE" or "LINE"), @Direction fron Pos3d, @Size]. `
 <br />`1: STRING	- Classname of the shells. E.g. "Sh_82mm_AMOS", "Smoke_82mm_AMOS_White", "Flare_82mm_AMOS_White"`
 <br />`2: NUMBER	- Number of salvos to shoot. If negative (e.g. -5) - firemission will be looped until @StopCondition met.`
 <br />`3: NUMBER	- (optional) Number of shots in each salvo. Total number of the rounds that will be spawned is Number of salovs * Number of shots in salvo (e.g. for 5 salvos 3 shots each - total is 15 rounds). Default: 3.`
