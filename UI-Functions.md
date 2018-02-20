@@ -99,7 +99,7 @@ _this in Button Code is an array of values formatted as:
 <br />    
 
     INPUT			- [@InputText (STRING)]
-    DROPDOWN or LISTBOX	- [@SelectedItemID (SCALAR), @SelectedItemText (STRING), @ExpressionPerItem (ARRAY of CODE)]
+    DROPDOWN or LISTBOX	- [@SelectedItemID (SCALAR), @SelectedItemText (STRING), @ExpressionPerItem (ARRAY of CODE), @SelectedExpression]
     CHECKBOX		- [@IsChecked (BOOL)]
     SLIDER			- [@SelectedValue (SCALAR), [@MinimumValue (SCALAR), @MaximumValues (SCALAR)]]
     
