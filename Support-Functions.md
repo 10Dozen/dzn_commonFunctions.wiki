@@ -16,7 +16,7 @@
 <br />`3: BOOL	- (optional) True for barrage fire or False to make units shoot continuously. For example, for 3 barrels battery, 2 salvos  with delay 10: (barrage) 3 shots, 10 seconds delay, 3 shots; (continuous) 1st barrel shot, 3.3 second delay, 2nd barrel shot, 3.3 second delay, 3rd barrel shot, 3.3 second delay, etc.`
 <br />`4: CODE	- (optional) Condition to allow firemission, should return BOOL(true/false). Code will be executed for each gun to decide is it able to continue firemission (_this will be the reference for the gun)`
 <br />`OUTPUT: NULL`
-<br /><br />Assign firemission to artillery units. Unit will sent shells to the randomly selected position in given target area (trigger/triggers or position and radius).  Unit may or may not use real magazines (e.g. infinite artillery firing).
+<br /><br />Assign firemission to artillery units. Unit will send shells to the randomly selected position in given target area (trigger/triggers or position and radius).  Unit may or may not use real magazines (e.g. infinite artillery firing).
 <br />`EXAMPLES:`
 <br />    
 
@@ -116,7 +116,7 @@
 #### dzn_fnc_StartVirtualFiremission
 `[@PositionSetting, @ShellClass, @Salvos, @RoundsPerSalvo, @TimeoutPerSalvo, @TimeoutPerRound, @StartCondition, @StopCondition] spawn dzn_fnc_StartVirtualFiremission`
 <br /><br />`INPUT:`
-<br />`0: TRIGGER or ARRAY	- Description of the target area. Can be TRIGGER or Array of TRIGGERS or ARRAY in format [@Pos3D, @Shape (can be "CIRCLE" or "LINE"), @Direction fron Pos3d, @Size]. `
+<br />`0: TRIGGER or ARRAY	- Description of the target area. Can be TRIGGER or Array of TRIGGERS or ARRAY in format [@Pos3D, @Shape (can be "CIRCLE" or "LINE"), @Direction from Pos3d, @Size/Radius]. `
 <br />`1: STRING	- Classname of the shells. E.g. "Sh_82mm_AMOS", "Smoke_82mm_AMOS_White", "Flare_82mm_AMOS_White"`
 <br />`2: NUMBER	- Number of salvos to shoot. If negative (e.g. -5) - firemission will be looped until @StopCondition met.`
 <br />`3: NUMBER	- (optional) Number of shots in each salvo. Total number of the rounds that will be spawned is Number of salovs * Number of shots in salvo (e.g. for 5 salvos 3 shots each - total is 15 rounds). Default: 3.`
