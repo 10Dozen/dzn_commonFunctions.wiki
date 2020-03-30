@@ -1,6 +1,7 @@
 * [dzn_fnc_addViewDistance](https://github.com/10Dozen/dzn_commonFunctions/wiki/Environment-Functions#dzn_fnc_addviewdistance)
 * [dzn_fnc_reduceViewDistance](https://github.com/10Dozen/dzn_commonFunctions/wiki/Environment-Functions#dzn_fnc_reduceviewdistance)
 * [dzn_fnc_setDateTime](https://github.com/10Dozen/dzn_commonFunctions/wiki/Environment-Functions#dzn_fnc_setdatetime)
+* [dzn_fnc_randomizeTime](https://github.com/10Dozen/dzn_commonFunctions/wiki/Environment-Functions#dzn_fnc_randomizeTime)
 * [dzn_fnc_setFog](https://github.com/10Dozen/dzn_commonFunctions/wiki/Environment-Functions#dzn_fnc_setfog)
 * [dzn_fnc_setWeather](https://github.com/10Dozen/dzn_commonFunctions/wiki/Environment-Functions#dzn_fnc_setweather)
 
@@ -40,6 +41,27 @@ Reduce View Distance and View Object Distance of the player. Limited to 1 km of 
 <br />`OUTPUT: NULL`
 
 Set Date according to selected/randomized date-time.
+
+***
+
+#### dzn_fnc_randomizeTime
+`_date = [_initDate, _range] call  dzn_fnc_randomizeTime`
+<br /><br />`INPUT:`
+<br />`0: ARRAY of date [YYYY,MM,DD,HH,mm]	- Initial date (same as date command returns)`
+<br />`1: ARRAY of 2 numbers	- (optional) Range to randomize. Default: [0,24]`
+<br />`OUTPUT: ARRAY of date [YYYY,MM,DD,HH,mm] - date with randomized time`
+<br /><br />Randomizes given date's time according to provided options.   Depending on 2nd parameter, randomization may be applied differently: (a) Range array [min, max] - selects random from (min) to (max), e.g. [12, 16] -> 12:00...15:50, [23, 2] -> 23:00...1:50, [2, 23] -> 2:00 -> 22:50 (b) Named range (string) - selects random from named range, calculated from sunrise/sunset time, valid options: "day", "night", "morning", "midday", "evening", "midnight", "random"; e.g. "night" -> approx. 20:00...5:50, "morning" -> approx. 6:00...9:55; invalid names falls back to "random" -> 0:00...23:50; (c) Range index (number) - index to select from named ranges or from provided ranges (named or range array), used to provide support for mission parameter; e.g.:   - index 1 with no range provided (defaults used) -> "night", approx. 20:00...5:50;    - index 2 with provided "day","night","morning" -> "morning", approx. 6:00...9:55;   - index 0 with provided [0,3], [20,23] -> [0,3], 0:00...2:50  
+<br /><br />`EXAMPLES:`
+<br />
+
+      _date = [date] call dzn_fnc_randomizeTime; // [2020,03,30,06,20]
+      _date = [date, [10,14]] call dzn_fnc_randomizeTime; // [2020,03,30,12,45]
+      _date = [date, "night"] call dzn_fnc_randomizeTime; // [2020,03,30,03,15]
+      
+      _date = [date, par_daytime, [9,16], [21, 5], [0,24]] call dzn_fnc_randomizeTime; // for par_daytime = 0 select from [9,16] range -> [2020,03,30,15,45]
+      _date = [date, par_daytime, "day","night","random"] call dzn_fnc_randomizeTime; // for par_daytime = 1 select from night (depending on sunshine and sunrise time) -> [2020,03,30,22,00]
+      
+      _date = [date, par_daytime] call dzn_fnc_randomizeTime; // for par_daytime = 3 select from morning range -> [2020,03,30,08,45]
 
 ***
 
