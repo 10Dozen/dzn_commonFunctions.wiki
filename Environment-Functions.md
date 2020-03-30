@@ -48,7 +48,8 @@ Set Date according to selected/randomized date-time.
 `_date = [_initDate, _range] call  dzn_fnc_randomizeTime`
 <br /><br />`INPUT:`
 <br />`0: ARRAY of date [YYYY,MM,DD,HH,mm]	- Initial date (same as date command returns)`
-<br />`1: ARRAY of 2 numbers	- (optional) Range to randomize. Default: [0,24]`
+<br />`1: ARRAY of 2 numbers OR STRING OR NUMBER	- (optional) Range to randomize OR Named range (see desc.) OR range index. Default: [0,24]`
+<br />`2: ARRAY of ranges	(optional) list of ranges [min,max] or named ranges ["day","night"]. Default: ["day", "night", "morning", "midday", "evening", "midnight", "random"]`
 <br />`OUTPUT: ARRAY of date [YYYY,MM,DD,HH,mm] - date with randomized time`
 <br /><br />Randomizes given date's time according to provided options.<br />   Depending on 2nd parameter, randomization may be applied differently:<br /> (a) Range array [min, max] - selects random from (min) to (max), e.g. [12, 16] -> 12:00...15:50, [23, 2] -> 23:00...1:50, [2, 23] -> 2:00 -> 22:50<br /> (b) Named range (string) - selects random from named range, calculated from sunrise/sunset time, valid options: "day", "night", "morning", "midday", "evening", "midnight", "random"; e.g. "night" -> approx. 20:00...5:50, "morning" -> approx. 6:00...9:55; invalid names falls back to "random" -> 0:00...23:50;<br /> (c) Range index (number) - index to select from named ranges or from provided ranges (named or range array), used to provide support for mission parameter; e.g.:<br />   - index 1 with no range provided (defaults used) -> "night", approx. 20:00...5:50;<br />    - index 2 with provided "day","night","morning" -> "morning", approx. 6:00...9:55;<br />   - index 0 with provided [0,3], [20,23] -> [0,3], 0:00...2:50  
 <br /><br />`EXAMPLES:`
