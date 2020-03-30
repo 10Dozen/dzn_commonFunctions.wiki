@@ -45,7 +45,11 @@ Set Date according to selected/randomized date-time.
 ***
 
 #### dzn_fnc_randomizeTime
-`_date = [_initDate, _range] call  dzn_fnc_randomizeTime`
+`_date = [_initDate, _range] call dzn_fnc_randomizeTime`
+<br />`_date = [_initDate, _namedRange] call dzn_fnc_randomizeTime`
+<br />`_date = [_initDate, _index] call dzn_fnc_randomizeTime`
+<br />`_date = [_initDate, _index, [_namedRange1, _namedRange2, ..., _namedRangeN]] call dzn_fnc_randomizeTime`
+<br />`_date = [_initDate, _index, [_range1, _range2, ..., _rangeN]] call dzn_fnc_randomizeTime`
 <br /><br />`INPUT:`
 <br />`0: ARRAY of date [YYYY,MM,DD,HH,mm]	- Initial date (same as date command returns)`
 <br />`1: ARRAY of 2 numbers OR STRING OR NUMBER	- (optional) Range to randomize OR Named range (see desc.) OR range index. Default: [0,24]`
@@ -59,8 +63,8 @@ Set Date according to selected/randomized date-time.
       _date = [date, [10,14]] call dzn_fnc_randomizeTime; // [2020,03,30,12,45]
       _date = [date, "night"] call dzn_fnc_randomizeTime; // [2020,03,30,03,15]
       
-      _date = [date, par_daytime, [9,16], [21, 5], [0,24]] call dzn_fnc_randomizeTime; // for par_daytime = 0 select from [9,16] range -> [2020,03,30,15,45]
-      _date = [date, par_daytime, "day","night","random"] call dzn_fnc_randomizeTime; // for par_daytime = 1 select from night (depending on sunshine and sunrise time) -> [2020,03,30,22,00]
+      _date = [date, par_daytime, [[9,16], [21, 5], [0,24]]] call dzn_fnc_randomizeTime; // for par_daytime = 0 select from [9,16] range -> [2020,03,30,15,45]
+      _date = [date, par_daytime, ["day","night","random"]] call dzn_fnc_randomizeTime; // for par_daytime = 1 select from night (depending on sunshine and sunrise time) -> [2020,03,30,22,00]
       
       _date = [date, par_daytime] call dzn_fnc_randomizeTime; // for par_daytime = 3 select from morning range -> [2020,03,30,08,45]
 
