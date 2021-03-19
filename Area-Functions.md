@@ -43,14 +43,14 @@ If no building with inner positons were found - don't move unit to any building 
 <br />`1: STRING	- custom conditions where _x is reference to unit ("" or nil if not used)`
 <br />`2: STRING	- comparative operator and value (e.g. "> 4", "== 15")`
 <br />`OUTPUT: OUTPUT: BOOLEAN or ARRAY`
-<br /><br />Count all units in given area (or from all map if list of triggers not passed) and compare with given value via operator. OR return list of the units which match conditions
+<br /><br />Count all players in given area (or from all map if list of triggers not passed) and compare with given value via operator (returns boolean - result of the comparsion). OR returns list of the units which match conditions, if no comparative operator passed .
 <br />`EXAMPLES:`
 <br />    
 
-    _count = [ Trg1, "", "< 4"] call dzn_fnc_ccPlayers;
-    _count = [ [Trg1,Trg2,Trg3], "primaryWeapon _x != ''", "> 2"] call dzn_fnc_ccPlayers
-    _countAllMapPlayers = [ [], "", "< 4"] call dzn_fnc_ccPlayers;
-    _list = [ [Trg1,Trg2,Trg3] ] call dzn_fnc_ccPlayers
+    _isInTrigger = [ Trg1, "", "< 4"] call dzn_fnc_ccPlayers; // Returns True if there are less than 4 players in Trg1
+    _armedPlayersPresent = [ [Trg1,Trg2,Trg3], "primaryWeapon _x != ''", "> 2"] call dzn_fnc_ccPlayers; // Returns True if there are at least 3 players with non-empty primary weapon in triggers
+    _countAllMapPlayers = [ [], "", ""] call dzn_fnc_ccPlayers; // Returns list of all players on the map
+    _list = [ [Trg1,Trg2,Trg3] ] call dzn_fnc_ccPlayers; // Returns list of players in given triggers
 
 ***
 
@@ -62,14 +62,14 @@ If no building with inner positons were found - don't move unit to any building 
 <br />`2: STRING	- custom conditions where _x is reference to unit ("" or nil if not used) undefined`
 <br />`3: STRING	- comparative operator and value (e.g. "> 4", "== 15")`
 <br />`OUTPUT: BOOLEAN or ARRAY`
-<br /><br />Count all units in given area (or from all map if list of triggers not passed) and compare with given value with operator. OR return list of the units which match conditions
+<br /><br />Count all units in given area (or from all map if list of triggers not passed) and compare with given value with operator (returns boolean - result of the comparsion). OR return list of the units which match conditions if no comparative operator passed.
 <br />`EXAMPLES:`
 <br />    
 
-    _count = [ Trg1, "west", "", "< 4"] call dzn_fnc_ccUnits;
-    _count = [ [Trg1,Trg2,Trg3], "resistance", "primaryWeapon _x != ''", "> 2"] call dzn_fnc_ccUnits
-    _countAllMapUnits = [ [], "west", "", "< 4"] call dzn_fnc_ccUnits;
-    _list = [ [Trg1,Trg2,Trg3], "east"] call dzn_fnc_ccUnits
+    _areWestsHere = [ Trg1, "west", "", "< 4"] call dzn_fnc_ccUnits; // Returns True if there less than 4 units of the West side in Trg1
+    _areArmedResistanceHerer = [ [Trg1,Trg2,Trg3], "resistance", "primaryWeapon _x != ''", "> 2"] call dzn_fnc_ccUnits; // Returns True if there are more than 2 resistance units with non-empty primary weapon
+    _countAllMapUnits = [ [], "west", ""] call dzn_fnc_ccUnits; // Returns list of all West units on map
+    _list = [ [Trg1,Trg2,Trg3], "east"] call dzn_fnc_ccUnits; // Returns list of all East units in given triggers
 
 
 ***
