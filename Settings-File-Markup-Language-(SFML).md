@@ -17,14 +17,37 @@ Function has 3 modes of parsing:
 Файл будет загружен и пропущен через препроцессор Arma 3, а затем распаршен функцией.
 
 Отличия следующие:
-- Все символы `#` вне кавычек будут обработаны препроцессором, поэтому их следует убрать или закомментировать `//`
+- Можно использовать комманды препроцессора (см. (BIKI)[https://community.bistudio.com/wiki/PreProcessor_Commands]) и макросы
+- Препроцессор удаляет все отступы, поэтому для корректного парсинга отступы **должны** начинаться с символа `|` и затем следует нужное число пробелов.
+- Все символы `#` вне кавычек будут обработаны препроцессором, поэтому их **нужно** убрать или закомментировать `//`
 - Для комментариев следует использовать стиль SQF - `// ...` (однострочный) или `/* ... */` (многострочный)
-- 
 
-Several differences you need to be aware of:
-- All `#` chars should be escaped (e.g. commented by double slash `//#` or quoted), otherwise preprocessor error occurs
-- Comments syntax is `// oneline comment` and `/* multiline comment */`
-- It is allowed to use preprocessor commands (e.g. `#include`, `#define`) and macroses
+<details>
+  <summary>Пример SFML файла для режима PREPROCESS_FILE</summary>
+
+  ```yaml
+  // Подключаем свои макросы
+  #include "MyDefines.hpp"
+
+  // Задаем свой define
+  #define MY_CONSTANT 155
+
+  // Комментарий
+  Timeout: 10 // Числовое значение
+
+  Section 1:
+  |    Display Name: Section One // Отступы в секции задаются с использованием символа |
+  |    Amount: 10
+
+  Array Section: // Массив, будет преобразован в [12.33, true, west]
+  |    - 12.3
+  |    - true 
+  |    - MY_CONSTANT  // Используем свою константу заданную ранее
+
+  
+  ```
+</details>
+
 
 ### PARSE_LINE
 Instead of file, you can parse line of comma separated key-value pairs. 
