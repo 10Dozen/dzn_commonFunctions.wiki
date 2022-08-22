@@ -9,6 +9,7 @@
 * [dzn_fnc_getValueByKey](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_getvaluebykey)
 * [dzn_fnc_inString](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_instring)
 * [dzn_fnc_isCombatCrewAlive](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_iscombatcrewalive)
+* [dzn_fnc_parseSettingsFile](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_parseSettingsFile)
 * [dzn_fnc_playAnimLoop](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_playanimloop)
 * [dzn_fnc_selectAndRemove](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_selectandremove)
 * [dzn_fnc_setComposition](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_setcomposition)
@@ -134,6 +135,29 @@
 <br />`0: VEHICLE		- vehicle to check`
 <br />`OUTPUT: BOOL`
 <br /><br />Check if Gunner and Commander of vehicle are alive
+
+***
+
+#### dzn_fnc_parseSettingsFile
+`@Hash = [@Input, @Mode] call dzn_fnc_parseSettingsFile`
+<br /><br />`INPUT:`
+<br />`0: STRING - path to file to parse (for LOAD_FILE and PREPROCESS_FILE modes) OR comma-separated oneliner with properties to parse (PARSE_LINE mode).`
+<br />`1: STRING - mode to apply (optional):`
+<br />`            1) "LOAD_FILE" -- tries to load file from path given in @Input and parse it. Default mode.`
+<br />`            2) "PREPROCESS_FILE" -- tries to load & preprocess file from given path (using Arma 3 preprocessor) and parse.`
+<br />`            3) "PARSE_LINE" -- parse given Input string.`
+<br />`OUTPUT: HASHMAP - map of the parsed settings. Each section will be available under it's key.`
+<br />`         Special keys:`
+<br />`         a) '#SOURCE' key - string with path to parsed file or inpuit (same as function argument).`
+<br />`         b) '#ERRORS' key - array of parsing errors in format:`
+<br />`            [_errorCode, _lineNo, _lineContent, _reason, (optional) _param1, ... , _paramN].`
+<br />`            where:`
+<br />`            _errorCode - (number) error code from \dzn_commonFunctions\functions\common\SettingsFileParser.hpp`
+<br />`            _lineNo - (number) line number`
+<br />`            _lineContent - (string) content of the parsed line`
+<br />`            _reason - (string) human readable reason of the error`
+<br />`            _param1..n - (any) additional parameter of the error. Optional.`
+<br /><br />Parses SFML (YAML-like) settinsg file to HashMap.
 
 ***
 
