@@ -252,15 +252,15 @@ Key2: civilian
 Определенные значения будут преобразованы в тип SIDE соответствующей стороны.
 | Значение  | Сторона (Side) |
 | ------------- | ------------- |
-| west<br />blufor | west  |
-| east<br />opfor | east |
-| indep<br />independent<br />resistance<br />guer | resistance |
-| civ<br />civilian | civilian |
+| west<br />blufor | [west](https://community.bistudio.com/wiki/west) |
+| east<br />opfor | [east](https://community.bistudio.com/wiki/east) |
+| indep<br />independent<br />resistance<br />guer | [resistance](https://community.bistudio.com/wiki/resistance)|
+| civ<br />civilian | [civilian](https://community.bistudio.com/wiki/civilian) |
 
 
 ### Значение: Пустой указатель (NIL)
 
-```yaml:
+```yaml
 Key: nil
 ```
 
