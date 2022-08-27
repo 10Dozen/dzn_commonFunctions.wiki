@@ -190,15 +190,15 @@ Path (array) format rules:
 <br /><br />Parses SFML (YAML-like) settings file to HashMap. 
 
 HashMap will also contain some special cases with system info:
-a) '#SOURCE' key - string with path to parsed file or inpuit (same as function argument).
-b) '#ERRORS' key - array of parsing errors in format:
-`[_errorCode, _lineNo, _lineContent, _reason, (optional) _param1, ... , _paramN].`
-where:
-`_errorCode` - (number) error code from \dzn_commonFunctions\functions\common\SFMLParser.hpp
-`_lineNo` - (number) line number
-`_lineContent` - (string) content of the parsed line
-`_reason` - (string) human readable reason of the error
-`_param1..n` - (any) additional parameter of the error. Optional.
+- `#SOURCE` key - string with path to parsed file or inpuit (same as function argument).
+- `#ERRORS` key - array of parsing errors in format:
+<br />`[_errorCode, _lineNo, _lineContent, _reason, (optional) _param1, ... , _paramN].`
+<br />where:
+<br />`_errorCode` - (number) error code from \dzn_commonFunctions\functions\common\SFMLParser.hpp
+<br />`_lineNo` - (number) line number
+<br />`_lineContent` - (string) content of the parsed line
+<br />`_reason` - (string) human readable reason of the error
+<br />`_param1..n` - (any) additional parameter of the error. Optional.
 
 ***
 
