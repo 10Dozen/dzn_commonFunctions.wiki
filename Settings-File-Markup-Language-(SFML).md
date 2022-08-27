@@ -1,16 +1,19 @@
 **Supported:** `v1.4+`
 
-# Overview
+# Обзор
 
-Settings File Markup Language (SFML) is YAML-like markup language which should allow to operate easy-to-read and easy-to-write settings files for mission's scripts/modules.
+Settings File Markup Language (SFML) это YAML-подобный язык разметки, который позволяет использовать простые для чтения и простые в написании конфигурационные файлы для скриптов миссии.
 
-SFML is close to YAML, so you can use `.yml`/`.yaml` file extension and YAML highlight in your editor. From other side SFML is not YAML, and missing a number of it's features (e.g. aliases), but adding some SQF-specific stuff instead.
+SFML близок к YAML, поэтому вы можете использовать для SFML файлов расширения `.yml`/`.yaml`, а также соответствующую подсветку синтаксиса в вашем текстовом редакторе.
 
-# Parsing modes 
-SFML may be parsed by https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_parseSettingsFile function.
+Тем не менее SFML это не YAML, многие особенности синтаксиса отличаются. Данный документ призван описать особенности языка.
 
-Function has 3 modes of parsing:
-### LOAD_FILE 
+# Режима парсинга
+SFML может быть распаршен с помощью функции [dzn_fnc_parseSFML](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_parseSFML)
+
+Функция имеет 3 режима парсинга:
+
+### LOAD_FILE
 Режим по умолчанию. Файл будет загружен без дополнительных преобразований и распаршен функцией в HashMap.
 
 ### PREPROCESS_FILE 
@@ -18,7 +21,7 @@ Function has 3 modes of parsing:
 
 Отличия следующие:
 - Можно использовать комманды препроцессора (см. (BIKI)[https://community.bistudio.com/wiki/PreProcessor_Commands]) и макросы
-- Препроцессор удаляет все отступы, поэтому для корректного парсинга отступы **должны** начинаться с символа `|` и затем следует нужное число пробелов.
+- Препроцессор удаляет все отступы, поэтому для корректного парсинга отступы **должны (!)** начинаться с символа `|` и затем следует нужное число пробелов.
 - Все символы `#` вне кавычек будут обработаны препроцессором, поэтому их **нужно** убрать или закомментировать `//`
 - Для комментариев следует использовать стиль SQF - `// ...` (однострочный) или `/* ... */` (многострочный)
 
@@ -39,7 +42,7 @@ Function has 3 modes of parsing:
   |    Display Name: Section One // Отступы в секции задаются с использованием символа |
   |    Amount: 10
 
-  Array Section: // Массив, будет преобразован в [12.33, true, west]
+  Array Section: // Массив, будет преобразован в [12.33, true, 155]
   |    - 12.3
   |    - true 
   |    - MY_CONSTANT  // Используем свою константу заданную ранее
@@ -50,16 +53,21 @@ Function has 3 modes of parsing:
 
 
 ### PARSE_LINE
-Instead of file, you can parse line of comma separated key-value pairs. 
-E.g. `name: John Doe, age: 25, roles: [Admin, GSO]` will be parsed into hashmap with keys `name`, `age`, `roles` and appropriate values - `John Doe` (string), `25` (number), `["Admin", "GSO"]` (array of strings).
+Вместо файла, вы можете распарсить строку с парами ключей-значений разделенных запятой. 
 
-Supported: 
-- Basic types: string, number, boolean, side, variable, evaluation, code, nil, null-type
-- Oneline structures: oneline array, oneline hashmap
+Для примера: 
 
-Comments, references and multiline arrays/objects are not available.
+`name: John Doe, age: 25, roles: [Admin, GSO]` 
 
-# Syntax
+Данная строка будет распрашена в HashMap с ключами `name`, `age`, `roles` и соответствующими значениями - `John Doe` (строка), `25` (число), `["Admin", "GSO"]` (массив строк).
+
+Поддерживаемые типы данных: 
+- String, Number, Boolean, Side, Variable, Evaluation, Code, nil, null-type
+- Однострочный массив, однострочный HashMap
+
+Комментарии, ссылки и многострочные массивы/HashMap не поддерживаются.
+
+# Синтаксис
 
 <details>
   <summary>Example</summary>
