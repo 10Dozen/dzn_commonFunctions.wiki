@@ -81,7 +81,7 @@
 <br />`2: Any              - (optional) Default value of target key, if missing`
 <br />`3: Any              - (optional) Default value to return, if path is incorrect (e.g. some nodes are missing)`
 <br />`OUTPUT:	Any (value of the key)`
-<br /><br />`EXAMPLE: [_hash, "NodeA > NodeB > Key1", 10] call dzn_fnc_getByPath`
+<br /><br />`EXAMPLE: _val = [_hash, "NodeA > NodeB > Key1", 10] call dzn_fnc_getByPath`
 
 <br />Return value from given path in hashmap.
 Function walks through given path of nested hashmaps or arrays and selects specific node/index on each step until reaches target key. Then return it's value or defaults if misssing.
@@ -172,8 +172,8 @@ Path (array) format rules:
 
 ***
 
-#### dzn_fnc_parseSettingsFile
-`@Hash = [@Input, @Mode] call dzn_fnc_parseSettingsFile`
+#### dzn_fnc_parseSFML
+`@Hash = [@Input, @Mode] call dzn_fnc_parseSFML`
 <br /><br />`INPUT:`
 <br />`0: STRING - path to file to parse (for LOAD_FILE and PREPROCESS_FILE modes) OR comma-separated oneliner with properties to parse (PARSE_LINE mode).`
 <br />`1: STRING - mode to apply (optional):`
@@ -181,17 +181,26 @@ Path (array) format rules:
 <br />`            2) "PREPROCESS_FILE" -- tries to load & preprocess file from given path (using Arma 3 preprocessor) and parse.`
 <br />`            3) "PARSE_LINE" -- parse given Input string.`
 <br />`OUTPUT: HASHMAP - map of the parsed settings. Each section will be available under it's key.`
-<br />`         Special keys:`
-<br />`         a) '#SOURCE' key - string with path to parsed file or inpuit (same as function argument).`
-<br />`         b) '#ERRORS' key - array of parsing errors in format:`
-<br />`            [_errorCode, _lineNo, _lineContent, _reason, (optional) _param1, ... , _paramN].`
-<br />`            where:`
-<br />`            _errorCode - (number) error code from \dzn_commonFunctions\functions\common\SettingsFileParser.hpp`
-<br />`            _lineNo - (number) line number`
-<br />`            _lineContent - (string) content of the parsed line`
-<br />`            _reason - (string) human readable reason of the error`
-<br />`            _param1..n - (any) additional parameter of the error. Optional.`
-<br /><br />Parses SFML (YAML-like) settinsg file to HashMap.
+<br /><br />`EXAMPLES:
+      _settings = ["dzn_tSFramework\Modules\Chatter\Settings.yaml"] call dzn_fnc_parseSFML;
+      // (_settings get "key")
+
+      _props = ["myStr: Some text, myNum: 22", "PARSE_LINE"] call dzn_fnc_parseSFML;
+      // (_props get "myNum") = 22
+      // (_props get "myStr") = "Some text"
+`
+<br /><br />Parses SFML (YAML-like) settings file to HashMap. 
+
+HashMap will also contain some special cases with system info:
+a) '#SOURCE' key - string with path to parsed file or inpuit (same as function argument).
+b) '#ERRORS' key - array of parsing errors in format:
+`[_errorCode, _lineNo, _lineContent, _reason, (optional) _param1, ... , _paramN].`
+where:
+`_errorCode` - (number) error code from \dzn_commonFunctions\functions\common\SFMLParser.hpp
+`_lineNo` - (number) line number
+`_lineContent` - (string) content of the parsed line
+`_reason` - (string) human readable reason of the error
+`_param1..n` - (any) additional parameter of the error. Optional.
 
 ***
 
