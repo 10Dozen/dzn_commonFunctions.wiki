@@ -181,13 +181,11 @@ Path (array) format rules:
 <br />`            2) "PREPROCESS_FILE" -- tries to load & preprocess file from given path (using Arma 3 preprocessor) and parse.`
 <br />`            3) "PARSE_LINE" -- parse given Input string.`
 <br />`OUTPUT: HASHMAP - map of the parsed settings. Each section will be available under it's key.`
-<br /><br />`EXAMPLES:
-      _settings = ["dzn_tSFramework\Modules\Chatter\Settings.yaml"] call dzn_fnc_parseSFML;
-      // (_settings get "key")
-
-      _props = ["myStr: Some text, myNum: 22", "PARSE_LINE"] call dzn_fnc_parseSFML;
-      // (_props get "myNum") = 22
-      // (_props get "myStr") = "Some text"
+<br /><br />`EXAMPLES:`
+<br />`_settings = ["dzn_tSFramework\Modules\Chatter\Settings.yaml"] call dzn_fnc_parseSFML;`
+<br />`_props = ["myStr: Some text, myNum: 22", "PARSE_LINE"] call dzn_fnc_parseSFML;`
+<br />`// (_props get "myNum") = 22`
+<br />`// (_props get "myStr") = "Some text"`
 `
 <br /><br />Parses SFML (YAML-like) settings file to HashMap. 
 
