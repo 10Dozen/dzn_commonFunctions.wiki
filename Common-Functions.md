@@ -73,6 +73,39 @@
 
 ***
 
+#### dzn_fnc_getByPath
+`@Value = [@Hash, @Path, @DefaultValue, @DefaultOnError] call dzn_fnc_getByPath`
+<br /><br />`INPUT:`
+<br />`0: HashMap or Array - HashMap to search`
+<br />`1: String or Array  - Path to key as string (e.g. 'Node > Key') or array (e.g. ["Node", "Key"])`
+<br />`2: Any              - (optional) Default value of target key, if missing`
+<br />`3: Any              - (optional) Default value to return, if path is incorrect (e.g. some nodes are missing)`
+<br />`OUTPUT:	Any (value of the key)`
+<br /><br />`EXAMPLE: [_hash, "NodeA > NodeB > Key1", 10] call dzn_fnc_getByPath`
+
+<br />Return value from given path in hashmap.
+Function walks through given path of nested hashmaps or arrays and selects specific node/index on each step until reaches target key. Then return it's value or defaults if misssing.
+
+Optionally return given default if there is no value found under the last key (or given array index is out of range).
+
+Optionally return given default if some node in path is missing (or given array index is out of range).
+
+Path (string) format rules:
+- All path's keys should be STRINGS or SCALAR!
+- Each node should be separated by ' > ' symbols (e.g. 'NODE_A > Key')
+- For nested hashmap use key name (e.g. 'NODE_A > NODE_B > Key')
+- For nested array use index (e.g. 'NestedArray > 1')
+- If node name is '>' or string of numbers ("1337") - use quotes (e.g. 'NODE_A > ">" > "1337"')
+
+Path (array) format rules:
+- Path's keys may be any data types (see https://community.bistudio.com/wiki/HashMapKey)
+- Each node should be separate element of the array (e.g. ['NODE_A', 'Key'])
+- For nested hashmap use key name (e.g. ['NODE_A', 'NODE_B', 'Key'])
+- For nested array use index (e.g. ['NestedArray', 1])
+- For scalar (numeric) hashmap keys use numbers as is (e.g. ['NODE_A', 1337])
+
+***
+
 #### dzn_fnc_getComposition
 `[@Pos3d OR @Object, @Radius] call dzn_fnc_getComposition`
 <br /><br />`INPUT:`
