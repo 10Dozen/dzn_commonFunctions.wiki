@@ -283,7 +283,7 @@ Key2: grpNull
 Key3: locationNull
 ```
 
-Значения `objNull`, `grpNull` и `locationNull` будут преобразованы в соответствующий тип данных (например, см. [objNull](https://community.bistudio.com/wiki/objNull))
+Значения `objNull`, `grpNull` и т.п. будут преобразованы в соответствующий тип данных (например, см. [детали команды isNull](https://community.bistudio.com/wiki/isNull))
 
 ### Значение: Ссылка (REFERENCE)
 
