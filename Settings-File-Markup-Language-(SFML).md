@@ -305,46 +305,46 @@ KeyB: *KeyA  # Ссылка на KeyA, после парсинга KeyB = 123
   <summary>Пример использование ссылок</summary>
 
   ```yaml
-    RootNode: 1337
-    RefToRoot: *RootNode       # После парсинга = 1337
+  RootNode: 1337
+  RefToRoot: *RootNode       # После парсинга = 1337
 
-    NestedA:
-        NestedB:
-            NestedC:
-                NestedNode: 999
+  NestedA:
+      NestedB:
+          NestedC:
+              NestedNode: 999
 
-    # Ссылка на вложенный элемент
-    RefToNested: *NestedA > NestedB > NestedC > NestedNode    # После парсинга = 999
+  # Ссылка на вложенный элемент
+  RefToNested: *NestedA > NestedB > NestedC > NestedNode    # После парсинга = 999
 
-    # Ссылку можно использовать и из вложенного элемента
-    NestedX:
-        NestedY:
-            NestedZ:
-                NestedRefToNested: *NestedA > NestedB > NestedC > NestedNode   # После парсинга = 999
+  # Ссылку можно использовать и из вложенного элемента
+  NestedX:
+      NestedY:
+          NestedZ:
+              NestedRefToNested: *NestedA > NestedB > NestedC > NestedNode   # После парсинга = 999
 
-    Arr:
-        - 1
-        - 2
-        - 435
-    # Ссылка на элемент массива по индексу (начинается с 0)
-    RefToArr: *Arr > 2   # После парсинга = 435
+  Arr:
+      - 1
+      - 2
+      - 435
+  # Ссылка на элемент массива по индексу (начинается с 0)
+  RefToArr: *Arr > 2   # После парсинга = 435
 
-    ArrayOfObjects:
-        - name: John
-          age: 33
-        - name: Alice
-          age: 31
+  ArrayOfObjects:
+      - name: John
+        age: 33
+      - name: Alice
+        age: 31
 
-    # Ссылка на ключ в элементе массива (и по индексу и по ключу)
-    RefToArrayObjects: *ArrayOfObjects > 1 > name    # После парсинга = Alice
+  # Ссылка на ключ в элементе массива (и по индексу и по ключу)
+  RefToArrayObjects: *ArrayOfObjects > 1 > name    # После парсинга = Alice
 
-    # Ссылки из элементов массива
-    RefInArray:
-        - 1
-        - *RootNode                                   # После парсинга = 1337
-        - 2
-        - *Arr > 2                                    # После парсинга = 435
-        - *NestedA > NestedB > NestedC > NestedNode   # После парсинга = 999
+  # Ссылки из элементов массива
+  RefInArray:
+      - 1
+      - *RootNode                                   # После парсинга = 1337
+      - 2
+      - *Arr > 2                                    # После парсинга = 435
+      - *NestedA > NestedB > NestedC > NestedNode   # После парсинга = 999
   ```
 </details>
 
