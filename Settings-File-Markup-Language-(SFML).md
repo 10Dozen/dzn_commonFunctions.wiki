@@ -1,6 +1,7 @@
 **Supported:** `v1.4+`
 
 # Table of Content<a name="toc"></a>
+- [Использование данных](Usage)
 - [dzn_fnc_getByPath](#dzn_fnc_getByPath)
 
 
@@ -463,7 +464,7 @@ Array:
 
 В остальном правила многострочного текста сохраняются.
 
-# Использование данных
+# Использование данных <a name="Usage"></a>[⤒](toc)
 
 После написания ваших структур и последующего парсинга приходит необходимость воспользоваться вашими данными. Это можно делать с помощью следующих команд:
 * для получения ключа из HashMap: [get](https://community.bistudio.com/wiki/get) и [getOrDefault](https://community.bistudio.com/wiki/getOrDefault)
@@ -471,7 +472,7 @@ Array:
 
 В качестве альтернативы можно воспользоваться функцией [dzn_fnc_getByPath](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_getbypath)
 
-## dzn_fnc_getByPath <a name="dzn_fnc_getByPath"></a><a href="toc">⬆️</a>
+## dzn_fnc_getByPath <a name="dzn_fnc_getByPath"></a>[⤒](toc)
 `@Value = [@Hash, @Path, @DefaultValue, @DefaultOnError] call dzn_fnc_getByPath`
 
 Параметры функции следующие:
