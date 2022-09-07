@@ -1,4 +1,4 @@
-##### Common Functions
+
 * [dzn_fnc_addAction](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_addaction)
 * [dzn_fnc_assignInVehicle](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_assigninvehicle)
 * [dzn_fnc_createVehicle](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_createvehicle)
@@ -13,6 +13,7 @@
 * [dzn_fnc_parseSFML](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_parseSFML)
 * [dzn_fnc_playAnimLoop](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_playanimloop)
 * [dzn_fnc_selectAndRemove](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_selectandremove)
+* [dzn_fnc_setByPath](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_setByPath)
 * [dzn_fnc_setComposition](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_setcomposition)
 * [dzn_fnc_setValueByKey](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_setvaluebykey)
 * [dzn_fnc_setVars](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_setvars)
@@ -77,7 +78,7 @@
 `@Value = [@Hash, @Path, @DefaultValue, @DefaultOnError] call dzn_fnc_getByPath`
 <br /><br />`INPUT:`
 <br />`0: HashMap or Array - HashMap to search`
-<br />`1: String or Array  - Path to key as string (e.g. 'Node > Key') or array (e.g. ["Node", "Key"])`
+<br />`1: Array  - Path to key as array (e.g. ["Node", "Key"])`
 <br />`2: Any              - (optional) Default value of target key, if missing`
 <br />`3: Any              - (optional) Default value to return, if path is incorrect (e.g. some nodes are missing)`
 <br />`OUTPUT:	Any (value of the key)`
@@ -90,19 +91,12 @@ Optionally return given default if there is no value found under the last key (o
 
 Optionally return given default if some node in path is missing (or given array index is out of range).
 
-Path (string) format rules:
-- All path's keys should be STRINGS or SCALAR!
-- Each node should be separated by ' > ' symbols (e.g. 'NODE_A > Key')
-- For nested hashmap use key name (e.g. 'NODE_A > NODE_B > Key')
-- For nested array use index (e.g. 'NestedArray > 1')
-- If node name is '>' or string of numbers ("1337") - use quotes (e.g. 'NODE_A > ">" > "1337"')
-
 Path (array) format rules:
 - Path's keys may be any data types (see https://community.bistudio.com/wiki/HashMapKey)
-- Each node should be separate element of the array (e.g. ['NODE_A', 'Key'])
-- For nested hashmap use key name (e.g. ['NODE_A', 'NODE_B', 'Key'])
-- For nested array use index (e.g. ['NestedArray', 1])
-- For scalar (numeric) hashmap keys use numbers as is (e.g. ['NODE_A', 1337])
+- Each node should be separate element of the array (e.g. `['NODE_A', 'Key']`)
+- For nested hashmap use key name (e.g. `['NODE_A', 'NODE_B', 'Key']`)
+- For nested array use index (e.g. `['NestedArray', 1]`)
+- For scalar (numeric) hashmap keys use numbers as is (e.g. `['NODE_A', 1337]`)
 
 ***
 
@@ -220,6 +214,48 @@ HashMap will also contain some special cases with system info:
 <br />`0: ARRAY	- Array`
 <br />`OUTPUT: ANY (array element)`
 <br /><br />Select random element, remove it from array and return selected element
+
+***
+
+#### dzn_fnc_setByPath
+`@Result = [@Hash, @Path, @Value, @ForceAdd?] call dzn_fnc_setByPath`
+<br /><br />`INPUT:`
+<br />`0: HashMap or Array	- Structure to update`
+<br />`1: Array	- Path to target key as array (e.g. ["Node", "Key"])`
+<br />`2: Any	- Value to set`
+<br />`3: Boolean	- (optional) On True - will add Key/Index and expected nodes if some of it is missing in the given structure. Default is false.`
+<br />`OUTPUT: Boolean - operation result (true - on success, false - on fail);`
+<br /><br />Sets given value to given path in hashmap/array.  Function walks though given path of nested hashmaps or arrays and selects specific node/index on each step until reaches target key. Then sets given value to this key.  
+
+Optionally adds new nodes and key if nodes from given path are missing in the hash/array.  
+
+Path format rules:
+- Path's keys may be any data types (see https://community.bistudio.com/wiki/HashMapKey)
+- Each node should be separate element of the array (e.g. ['NODE_A', 'Key'])
+- Last element in path should be a hashmap's key or index of array's element
+- For nested hashmap use key name (e.g. ['NODE_A', 'NODE_B', 'Key'])
+- For nested array use index (e.g. ['NestedArray', 1])
+- When using @ForceAdd flag to add new key:
+    - to add key to HashMap - use any HashMapKey data type as node name
+    - to add element to Array - use integer as index or -1 to push back to the tail of the array
+- When using @ForceAdd flag to add new nodes in the middle:
+    - to add HashMap node to hashmap node - use any HashMapKey data type as node name (e.g. ["NodeA", "NodeB" ])
+    - to add Array node to hashmap node - use key name as string with `[]` in the tail of the node name (e.g. ["NodeA", "NodeArray[] , 1]")         
+    - to add HashMap node to array node - use any HashMapKey data type as node name (e.g. ["NodeArray", 1, "NestedNode" , "Key"])
+    - to add Array node to array node - use `index[]` syntax (e.g. ["NodeArray", "2[]" , -1]) to add array into specific position. Or use `[]` syntax to add array in the end (push back, e.g. ["NodeArray", "[]" , -1])
+
+<br /><br />`EXAMPLES:`
+<br />
+
+      [_hash, ["NodeA", "NodeB", "Key1"], 35] call dzn_fnc_setByPath; // Sets Key1 = 35
+      [_hash, ["NestedArray", 1], 15] call dzn_fnc_setByPath; // Sets 15 to 1st element of the nested array of the hashmap
+      
+      _result = [_hash, ['NodeA', 'NodeB', 'Key99'], "New value!"] call dzn_fnc_setByPath; // _result = false, as 'Key99' doesn't exists
+      _result = [_hash, ['NodeA', 'NodeB', 'Key99'], "New value!", true] call dzn_fnc_setByPath; // _result = true, adds Key99 = "Nee value!" to nested NodeB
+      
+      _result = [_hash, ["NodeA", "Nested[]", -1], 333, true] call dzn_fnc_setByPath; // true
+      // In this example _hash has NodeA key, with hashmap in it. But NodeA doesn't contain "Nested" key.
+      // Functinon adds a new array to HashMap "NodeA" under key "Nested", and then sets it's first element to 333
 
 ***
 
