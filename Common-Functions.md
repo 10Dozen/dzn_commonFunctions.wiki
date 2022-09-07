@@ -82,7 +82,6 @@
 <br />`2: Any              - (optional) Default value of target key, if missing`
 <br />`3: Any              - (optional) Default value to return, if path is incorrect (e.g. some nodes are missing)`
 <br />`OUTPUT:	Any (value of the key)`
-<br /><br />`EXAMPLE: _val = [_hash, "NodeA > NodeB > Key1", 10] call dzn_fnc_getByPath`
 
 <br />Return value from given path in hashmap.
 Function walks through given path of nested hashmaps or arrays and selects specific node/index on each step until reaches target key. Then return it's value or defaults if misssing.
@@ -97,6 +96,18 @@ Path (array) format rules:
 - For nested hashmap use key name (e.g. `['NODE_A', 'NODE_B', 'Key']`)
 - For nested array use index (e.g. `['NestedArray', 1]`)
 - For scalar (numeric) hashmap keys use numbers as is (e.g. `['NODE_A', 1337]`)
+
+
+<br /><br />`EXAMPLE:`
+<br />
+```sqf
+_val = [_hash, ["NodeA", "NodeB", "Key1"], 10] call dzn_fnc_getByPath; // Return some value or 10, if Key1 is missing.
+
+_val = [_hash, ["NodeArray", 2, 3], 12, 100] call dzn_fnc_getByPathl 
+// return some value from nested arrays.
+// return 100 if "NodeArray" is missing or doesn't have element at index 2
+// return 12 if array at index 2 of "NodeArray" doesn't have element with index 3
+```
 
 ***
 
@@ -175,12 +186,7 @@ Path (array) format rules:
 <br />`            2) "PREPROCESS_FILE" -- tries to load & preprocess file from given path (using Arma 3 preprocessor) and parse.`
 <br />`            3) "PARSE_LINE" -- parse given Input string.`
 <br />`OUTPUT: HASHMAP - map of the parsed settings. Each section will be available under it's key.`
-<br /><br />`EXAMPLES:`
-<br />`_settings = ["dzn_tSFramework\Modules\Chatter\Settings.yaml"] call dzn_fnc_parseSFML;`
-<br />`_props = ["myStr: Some text, myNum: 22", "PARSE_LINE"] call dzn_fnc_parseSFML;`
-<br />`// (_props get "myNum") = 22`
-<br />`// (_props get "myStr") = "Some text"`
-`
+
 <br /><br />Parses SFML (YAML-like) settings file to HashMap. 
 
 HashMap will also contain some special cases with system info:
@@ -193,6 +199,17 @@ HashMap will also contain some special cases with system info:
 <br />`_lineContent` - (string) content of the parsed line
 <br />`_reason` - (string) human readable reason of the error
 <br />`_param1..n` - (any) additional parameter of the error. Optional.
+
+
+<br /><br />`EXAMPLES:`
+<br />
+```sqf
+_settings = ["dzn_tSFramework\Modules\Chatter\Settings.yaml"] call dzn_fnc_parseSFML;
+
+_props = ["myStr: Some text, myNum: 22", "PARSE_LINE"] call dzn_fnc_parseSFML;
+// (_props get "myNum") = 22
+// (_props get "myStr") = "Some text"
+```
 
 ***
 
@@ -246,16 +263,17 @@ Path format rules:
 
 <br /><br />`EXAMPLES:`
 <br />
+```sqf
+[_hash, ["NodeA", "NodeB", "Key1"], 35] call dzn_fnc_setByPath; // Sets Key1 = 35
+[_hash, ["NestedArray", 1], 15] call dzn_fnc_setByPath; // Sets 15 to 1st element of the nested array of the hashmap
 
-      [_hash, ["NodeA", "NodeB", "Key1"], 35] call dzn_fnc_setByPath; // Sets Key1 = 35
-      [_hash, ["NestedArray", 1], 15] call dzn_fnc_setByPath; // Sets 15 to 1st element of the nested array of the hashmap
-      
-      _result = [_hash, ['NodeA', 'NodeB', 'Key99'], "New value!"] call dzn_fnc_setByPath; // _result = false, as 'Key99' doesn't exists
-      _result = [_hash, ['NodeA', 'NodeB', 'Key99'], "New value!", true] call dzn_fnc_setByPath; // _result = true, adds Key99 = "Nee value!" to nested NodeB
-      
-      _result = [_hash, ["NodeA", "Nested[]", -1], 333, true] call dzn_fnc_setByPath; // true
-      // In this example _hash has NodeA key, with hashmap in it. But NodeA doesn't contain "Nested" key.
-      // Functinon adds a new array to HashMap "NodeA" under key "Nested", and then sets it's first element to 333
+_result = [_hash, ['NodeA', 'NodeB', 'Key99'], "New value!"] call dzn_fnc_setByPath; // _result = false, as 'Key99' doesn't exists
+_result = [_hash, ['NodeA', 'NodeB', 'Key99'], "New value!", true] call dzn_fnc_setByPath; // _result = true, adds Key99 = "Nee value!" to nested NodeB
+
+_result = [_hash, ["NodeA", "Nested[]", -1], 333, true] call dzn_fnc_setByPath; // true
+// In this example _hash has NodeA key, with hashmap in it. But NodeA doesn't contain "Nested" key.
+// Functinon adds a new array to HashMap "NodeA" under key "Nested", and then sets it's first element to 333
+```
 
 ***
 
