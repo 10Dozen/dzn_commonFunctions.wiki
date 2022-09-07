@@ -505,7 +505,7 @@ Array:
 
 Параметры функции следующие:
 1. HashMap из которого будем вычитывать значения (может быть и массив)
-2. Путь до искомого ключа. Представляет из себя последовательное перечисление ключей/индексов массива по которым должно быть доступно искомое значение. Может быть строкой (вида `Section1 > Section2 > Key`) или массивом с перечислением имен ключей (`["Section1", "Section2", "Key"]`)
+2. Путь до искомого ключа. Представляет из себя последовательное перечисление ключей/индексов массива по которым должно быть доступно искомое значение. Массив с перечислением имен ключей (`["Section1", "Section2", "Key"]`)
 3. Опционально: значение по-умолчанию, если искомый ключ отсутствует или не имеет значения (nil).
 4. Опционально: значение по-умолчанию в случае ошибки, если не найден ключ/индекс массива до искомого ключа (например, в массиве не 3 элемента как мы думали, а только 2)
 
@@ -528,15 +528,15 @@ Section:
 private _parsed = ["myfile.yml"] call dzn_fnc_parseSFML; // Парсим файл
 
 // Получаем значения
-private _key1 = [_parsed, "Key1"] call dzn_fnc_getByPath; // _key1 = 23
-private _key2 = [_parsed, "Section > SubSection > Key2"] call dzn_fnc_getByPath; // _key2 = 12
-private _name1 = [_parsed, "Section > Arr > 0 > name"] call dzn_fnc_getByPath; // _name1 = "John"
+private _key1 = [_parsed, ["Key1"]] call dzn_fnc_getByPath; // _key1 = 23
+private _key2 = [_parsed, ["Section", "SubSection", "Key2"]] call dzn_fnc_getByPath; // _key2 = 12
+private _name1 = [_parsed, ["Section", "Arr", 0, "name"]] call dzn_fnc_getByPath; // _name1 = "John"
 
 // Попробуем получить возраст Alice, но т.к. это поле опциональное в нашем конфигурационном файле, то укажем и значение по-умолчанию
-private _ageAlice = [_parsed, "Section > Arr > 1 > age", 24] call dzn_fnc_getByPath; // _ageAlice = 24 (поля "age" не нашли, поэтому вернули значение по-умолчанию)
+private _ageAlice = [_parsed, ["Section", "Arr", 1, "age"], 24] call dzn_fnc_getByPath; // _ageAlice = 24 (поля "age" не нашли, поэтому вернули значение по-умолчанию)
 
 // Попробуем получить данные о возрасте третьего человека из списка. Т.к. мы не уверены, что он вообще существует, но нам это и не важно - то укажем значение по-умолчанию в случае ошибки
-private _ageAnonymous = [_parsed, "Section > Arr > 2 > age", 24, 99] call dzn_fng_getByPath; // _ageAnonymous = 99; (в массиве Arr только два человека, поэтому возвращается значение в случае ошибки).
+private _ageAnonymous = [_parsed, ["Section", "Arr", 2, "age"], 24, 99] call dzn_fng_getByPath; // _ageAnonymous = 99; (в массиве Arr только два человека, поэтому возвращается значение в случае ошибки).
 
 // Альтерантивно путь может быть указан в виде массива
 private _ageJohn = [_parsed, ["Section", "Arr", 0, "age"]] call dzn_fnc_getByPath; // _ageJohn = 33
