@@ -1,5 +1,9 @@
 **Supported:** `v1.4+`
 
+# Table of Content<a name="toc"></a>
+- [dzn_fnc_getByPath](#dzn_fnc_getByPath)
+
+
 # Обзор
 
 Settings File Markup Language (SFML) это YAML-подобный язык разметки, который позволяет использовать простые для чтения и простые в написании конфигурационные файлы для скриптов миссии.
@@ -467,7 +471,7 @@ Array:
 
 В качестве альтернативы можно воспользоваться функцией [dzn_fnc_getByPath](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_getbypath)
 
-## dzn_fnc_getByPath
+## dzn_fnc_getByPath <a name="dzn_fnc_getByPath"></a><a href="toc">⬆️</a>
 `@Value = [@Hash, @Path, @DefaultValue, @DefaultOnError] call dzn_fnc_getByPath`
 
 Параметры функции следующие:
