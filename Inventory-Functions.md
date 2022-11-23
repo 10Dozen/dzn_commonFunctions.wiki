@@ -42,3 +42,4 @@
 <br />`1: ARRAY         - path of the config nodes, e.g. ["CfgVehicles"] or ["CfgMyStuff", "Class1", "SubClass"]. Optional, default ["CfgVehicles"].`
 <br />`OUTPUT: BOOLEAN (true if class found)`
 <br /><br />Checks that given classname is present on given config path.
+<br>**Version:** `1.5`
