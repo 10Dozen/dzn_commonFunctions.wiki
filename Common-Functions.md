@@ -19,7 +19,7 @@
 * [dzn_fnc_setVars](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_setvars)
 * [dzn_fnc_setVelocityDirAndUp](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_setvelocitydirandup)
 * [dzn_fnc_stringify](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_stringify)
-
+* [dzn_fnc_report](https://github.com/10Dozen/dzn_commonFunctions/wiki/Common-Functions#dzn_fnc_report)
 
 
 
@@ -319,7 +319,7 @@ _result = [_hash, ["NodeA", "Nested[]", -1], 333, true] call dzn_fnc_setByPath; 
 ***
 
 #### dzn_fnc_setVelocityDirAndUp
-`[@Object, @Direction, @Angle, @Velocity] call dzn_fnc_setVelocityDirAndUp dzn_fnc_setVelocityDirAndUp`
+`[@Object, @Direction, @Angle, @Velocity] call dzn_fnc_setVelocityDirAndUp`
 <br /><br />`INPUT:`
 <br />`0: OBJECT	- Object `
 <br />`1: NUMBER	- Direction`
@@ -357,3 +357,24 @@ _result = [_hash, ["NodeA", "Nested[]", -1], 333, true] call dzn_fnc_setByPath; 
 <br />`4: BOOLEAN	- (optional) Should code be called (true) or spawned (false)`
 <br />`OUTPUT: NONE`
 <br /><br />Runs code in loop with given timeout. If condition is met -- exits loop.
+
+***
+
+#### dzn_fnc_report
+`[@Outputs, @Message, @MessageArg1, @MessageArg2, ..., @MessageArgN] call dzn_fnc_report;`
+<br /><br />`INPUT:`
+<br />`0: STRING - comma-separated list of outputs. Possible values:`
+<br />`            sideChat, systemChat, hint -- show message via selected channel`
+<br />`            RPT -- log message via (diag_log text)`
+<br />`            error -- log message via (BIS_fnc_error)`
+<br />`1: STRING - message to show. May have wildcard symbols and will be formatted via (format) command.`
+<br />`2: NUMBER	- (optional) Delay in seconds between loop iteration. Default: 15.`
+<br />`2...N: ANY - arguments for message formatting.`
+<br />`OUTPUT: NONE`
+<br /><br />Runs code in loop with given timeout. If condition is met -- exits loop.
+<br/><br /> Example:
+```sqf
+// Prints error to RPT and shows via BIS_fnc_error
+["error, rpt", "Error in argument [%1] definition", _argName] call dzn_fnc_report; 
+```
+<br>**Version:** `1.5`
