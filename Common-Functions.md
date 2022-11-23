@@ -185,6 +185,7 @@ _val = [_hash, ["NodeArray", 2, 3], 12, 100] call dzn_fnc_getByPathl
 <br />`            1) "LOAD_FILE" -- tries to load file from path given in @Input and parse it. Default mode.`
 <br />`            2) "PREPROCESS_FILE" -- tries to load & preprocess file from given path (using Arma 3 preprocessor) and parse.`
 <br />`            3) "PARSE_LINE" -- parse given Input string.`
+<br />`2: ANY - argument to pass to expression data type parsing scope as _this.
 <br />`OUTPUT: HASHMAP - map of the parsed settings. Each section will be available under it's key.`
 
 <br /><br />Parses SFML (YAML-like) settings file to HashMap. 
@@ -210,6 +211,7 @@ _props = ["myStr: Some text, myNum: 22", "PARSE_LINE"] call dzn_fnc_parseSFML;
 // (_props get "myNum") = 22
 // (_props get "myStr") = "Some text"
 ```
+<br />**Version:** `1.5`
 
 ***
 
