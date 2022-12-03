@@ -18,7 +18,6 @@
         - [Выражение (EXPRESSION)](#Syntax.Value.Expression)
         - [Массив (ARRAY)](#Syntax.Value.Array)
         - [HashMap (HASHMAP)](#Syntax.Value.Hashmap)
-        - [Переменная (VARIABLE)](#Syntax.Value.Variable)
         - [Сторона (SIDE)](#Syntax.Value.Side)
         - [Пустой указатель (NIL)](#Syntax.Value.Nil)
         - [objNull/grpNull/locationNull и т.д.](#Syntax.Value.Nulls)
@@ -203,7 +202,7 @@ Key B: 2
 - locationNull
 - nil
 
-Прочие типы данных можно указать с помощью специальных типов данных SFML - переменная (Variable) и выражения (Expression), которые вычисляется в процессе парсинга.
+Прочие типы данных можно указать с помощью специального типа данных SFML - выражения (Expression), которые вычисляется в процессе парсинга.
 
 ### Значение: Строка (STRING) <a name="Syntax.Value.String"></a>[⤒](#toc)
 
@@ -276,16 +275,6 @@ Key: (name: John, age: 33)
 
 Каждая пара ключ-значение будет приведена к конкретному типу данных по тем же правилам, что и ключи-значения в SFML-документе.
 
-### Значение: Переменная (VARIABLE) <a name="Syntax.Value.Variable"></a>[⤒](#toc)
-
-```yaml 
-Key1: <MyTestVar>  # Явное указание на переменную
-```
-
-В качестве значения может быть использована переменная из missionNamespace. 
-
-В случае, когда переменная не задана на момент парсинга - будет выброшена ошибка парсинга и ключу будет присвоено значение `nil`.
-
 ### Значение: Сторона (SIDE) <a name="Syntax.Value.Side"></a>[⤒](#toc)
 
 ```yaml
@@ -301,7 +290,7 @@ Key2: civilian
 | indep<br />independent<br />resistance<br />guer | [resistance](https://community.bistudio.com/wiki/resistance)|
 | civ<br />civilian | [civilian](https://community.bistudio.com/wiki/civilian) |
 
-Правила можно изменть в `dzn_commonFunctions\functions\common\SFMLParser.hpp`.
+Правила можно изменить в `dzn_commonFunctions\functions\common\SFMLParser.hpp`.
 
 ### Значение: Пустой указатель (NIL) <a name="Syntax.Value.Nil"></a>[⤒](#toc)
 
